@@ -16,9 +16,10 @@ header .jackpod-brand{display:inline-flex;align-items:center;min-height:36px}
 header .jackpod-brand img{display:block;width:108px;height:auto}
 .coming-soon{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:.4rem .75rem;color:var(--quiet);font-size:.88rem;font-weight:650;margin:.3rem 0 .85rem}
 
-.home-hero{border:1px solid var(--line);border-radius:16px;overflow:hidden;padding:clamp(1.35rem,4vw,2.8rem);margin-bottom:1.35rem;min-height:17rem;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:#151312 linear-gradient(90deg,#131416 0%,rgba(19,20,22,.94) 30%,rgba(19,20,22,.56) 56%,rgba(19,20,22,.18) 100%);background-image:linear-gradient(90deg,#131416 0%,rgba(19,20,22,.94) 30%,rgba(19,20,22,.56) 56%,rgba(19,20,22,.18) 100%),url("jackpod-hero.jpg");background-size:cover,clamp(460px,75%,720px) auto;background-position:center,right center;background-repeat:no-repeat}
-.home-hero .lead{margin:.45rem 0 0;color:var(--ink);max-width:27ch}.home-hero h1{margin-bottom:.45rem}
-@media(max-width:550px){.home-hero{min-height:0;background-image:linear-gradient(90deg,rgba(19,20,22,.98),rgba(19,20,22,.68)),url("jackpod-hero.jpg");background-size:cover,cover;background-position:center,66% center}}
+body{isolation:isolate;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(90deg,rgba(19,20,22,.97) 0%,rgba(19,20,22,.83) 32%,rgba(19,20,22,.54) 61%,rgba(19,20,22,.23) 100%),linear-gradient(180deg,rgba(19,20,22,.36),rgba(19,20,22,.28) 45%,rgba(19,20,22,.86)),url("jackpod-hero.jpg");background-size:cover;background-position:center,center,68% center;background-repeat:no-repeat}
+.home-hero .lead{color:var(--ink)}
+@media(max-width:550px){body::before{background-image:linear-gradient(90deg,rgba(19,20,22,.94),rgba(19,20,22,.68)),linear-gradient(180deg,transparent,rgba(19,20,22,.7)),url("jackpod-hero.jpg");background-position:center,center,60% center}}
 </style></head>
 <body><header><a class="jackpod-brand" href="index.html" aria-label="JackPod home"><img src="jackpod-ci.png" width="108" height="28" alt="JackPod"></a><nav aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="gallery.html">Product Tour</a><a href="guide.html">Getting Started</a><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a></nav></header>
 <main><section class="home-hero" aria-labelledby="home-title"><h1 id="home-title">JackPod</h1><p class="coming-soon">Coming soon to the Mac App Store</p><p class="lead">Manage Runpod GPUs with ease. See what’s running at a glance.</p></section>
