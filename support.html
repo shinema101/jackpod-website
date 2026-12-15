@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Support | JackPod</title><style>:root{color-scheme:dark;--bg:#131416;--panel:#202123;--ink:#f6f1e9;--quiet:#c4bbb1;--line:#3f3934;--accent:#f2bb88}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.68 system-ui,-apple-system,sans-serif}header,main,footer{max-width:54rem;margin:auto;padding:1.3rem clamp(1.15rem,4vw,2rem)}header{display:flex;justify-content:space-between;align-items:baseline;gap:.85rem 1.5rem;flex-wrap:wrap;border-bottom:1px solid var(--line)}header>a{font-size:1.1rem;font-weight:700;color:var(--ink);text-decoration:none}nav{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;font-size:.91rem}a{color:var(--accent);text-underline-offset:.2em}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}a[aria-current]{color:var(--ink);font-weight:700}main{padding-block:clamp(2rem,8vw,5rem)}h1,h2{line-height:1.18}h1{font-size:clamp(2.5rem,8vw,5rem);letter-spacing:-.05em;margin:0 0 1rem}h2{font-size:1.35rem;margin:2rem 0 .5rem}p{max-width:68ch}p.lead{font-size:clamp(1.2rem,3.5vw,1.6rem);color:var(--quiet);margin:0 0 1.5rem}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;margin:2rem 0}.cards a,.pending{background:var(--panel);padding:1rem 1.2rem;border:1px solid var(--line);border-radius:.85rem}.cards span{display:block;color:var(--quiet);margin-top:.25rem}.muted,footer{color:var(--quiet);font-size:.9rem}footer{border-top:1px solid var(--line)}.draft{color:var(--accent);font-size:.78rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase}#ko{margin-top:3rem;padding-top:2rem;border-top:1px solid var(--line);scroll-margin-top:1rem}#ko-heading{font-size:clamp(2rem,6vw,3.5rem);letter-spacing:-.04em;margin-top:0}#ko h3{margin-top:1.6rem}#ko p,#ko li{word-break:keep-all;overflow-wrap:anywhere}
+/* JackPod bilingual typography */
+main h1{letter-spacing:-.02em}
+[lang="ko"]{font-family:"Apple SD Gothic Neo",system-ui,sans-serif}
+#ko h2,#ko h3,#ko-heading,#privacy-ko{letter-spacing:normal}
+
+/* JackPod Hangul webfont: Naver Nanum Gothic (OFL) */
+@font-face{font-family:"JackPod Nanum Gothic";src:url("https://hangeul.pstatic.net/hangeul_static/webfont/NanumGothic/NanumGothic.woff") format("woff");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+1100-11FF,U+3130-318F,U+A960-A97F,U+AC00-D7FF}
+@font-face{font-family:"JackPod Nanum Gothic";src:url("https://hangeul.pstatic.net/hangeul_static/webfont/NanumGothic/NanumGothicBold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+1100-11FF,U+3130-318F,U+A960-A97F,U+AC00-D7FF}
+[lang="ko"]{font-family:"JackPod Nanum Gothic",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif}
+
+/* Official JackPod identity */
+header{align-items:center}
+header .jackpod-brand{display:inline-flex;align-items:center;min-height:36px}
+header .jackpod-brand img{display:block;width:108px;height:auto}
+</style></head>
+<body><header><a class="jackpod-brand" href="index.html" aria-label="JackPod home"><img src="jackpod-ci.png" width="108" height="28" alt="JackPod"></a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="guide.html">Getting Started</a><a href="support.html" aria-current="page">Support</a><a href="privacy.html">Privacy Policy</a></nav></header>
+<main><h1>Support</h1><p class="lead">Get help with JackPod for macOS.</p>
+<p><a href="#ko" lang="ko">한국어 번역 ↓</a></p><h2>Before starting another GPU</h2><p>If a deployment fails or appears to stall, check your account's Pods in Runpod first. A request can succeed even if the reply does not reach the app.</p><h2>Purchases and cloud billing</h2><p>JackPod purchases through the Mac App Store are separate from Runpod usage charges. Use the Apple Account that made the purchase when restoring access. Check Runpod directly for cloud charges, Pod state, or retained storage.</p><h2>Contact JackPod support</h2><p>Email: <a href="mailto:jackpodsupport@gmail.com">jackpodsupport@gmail.com</a></p><ul>
+<li>Include your JackPod version, macOS version, and what you were trying to do.</li>
+<li>Remove personal information from screenshots and logs.</li>
+<li>Never send API keys, passwords, access tokens, or payment details.</li>
+</ul><p><a href="privacy.html">Privacy Policy</a> · <a href="https://www.apple.com/support/">Apple Support</a> · <a href="https://www.runpod.io/">Runpod</a></p>
+<section id="ko" lang="ko" aria-labelledby="ko-heading">
+<h2 id="ko-heading">고객지원</h2>
+<p class="lead">macOS용 JackPod 사용에 문제가 있나요?</p>
+<h3>GPU를 다시 띄우기 전에</h3><p>배포가 실패했거나 멈춘 것 같으면, 먼저 Runpod 계정의 Pods 목록을 확인하세요. 앱이 응답을 받지 못했어도 요청이 성공했을 수 있습니다.</p>
+<h3>앱 구매와 Runpod 요금</h3><p>Mac App Store에서 구매하는 JackPod 앱 가격과 Runpod 이용료는 별도입니다. 구매를 복원할 때는 처음 구매한 Apple 계정을 사용하세요. 클라우드 요금, Pod 상태, 남아 있는 스토리지는 Runpod에서 직접 확인하세요.</p>
+<h3>JackPod 지원팀에 문의하기</h3><p>이메일: <a href="mailto:jackpodsupport@gmail.com">jackpodsupport@gmail.com</a></p>
+
+<ul><li>JackPod 버전, macOS 버전, 어떤 작업 중이었는지 알려주세요.</li><li>스크린샷과 로그에서 개인정보를 지워 주세요.</li><li>API 키, 비밀번호, 액세스 토큰이나 결제 정보는 보내지 마세요.</li></ul>
+<p><a href="privacy.html#ko">개인정보 처리방침</a> · <a href="https://www.apple.com/kr/support/">Apple 지원</a> · <a href="https://www.runpod.io/">Runpod</a></p>
+</section>
+</main>
+<footer>JackPod for macOS · <a href="privacy.html">Privacy Policy</a> · <a href="support.html">Support</a></footer></body></html>

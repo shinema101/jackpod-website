@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Getting Started | JackPod</title><style>:root{color-scheme:dark;--bg:#131416;--panel:#202123;--ink:#f6f1e9;--quiet:#c4bbb1;--line:#3f3934;--accent:#f2bb88}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.68 system-ui,-apple-system,sans-serif}header,main,footer{max-width:54rem;margin:auto;padding:1.3rem clamp(1.15rem,4vw,2rem)}header{display:flex;justify-content:space-between;align-items:baseline;gap:.85rem 1.5rem;flex-wrap:wrap;border-bottom:1px solid var(--line)}header>a{font-size:1.1rem;font-weight:700;color:var(--ink);text-decoration:none}nav{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;font-size:.91rem}a{color:var(--accent);text-underline-offset:.2em}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}a[aria-current]{color:var(--ink);font-weight:700}main{padding-block:clamp(2rem,8vw,5rem)}h1,h2{line-height:1.18}h1{font-size:clamp(2.5rem,8vw,5rem);letter-spacing:-.05em;margin:0 0 1rem}h2{font-size:1.35rem;margin:2rem 0 .5rem}p{max-width:68ch}p.lead{font-size:clamp(1.2rem,3.5vw,1.6rem);color:var(--quiet);margin:0 0 1.5rem}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;margin:2rem 0}.cards a,.pending{background:var(--panel);padding:1rem 1.2rem;border:1px solid var(--line);border-radius:.85rem}.cards span{display:block;color:var(--quiet);margin-top:.25rem}.muted,footer{color:var(--quiet);font-size:.9rem}footer{border-top:1px solid var(--line)}.draft{color:var(--accent);font-size:.78rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase}#ko{margin-top:3rem;padding-top:2rem;border-top:1px solid var(--line);scroll-margin-top:1rem}#ko-heading{font-size:clamp(2rem,6vw,3.5rem);letter-spacing:-.04em;margin-top:0}#ko h3{margin-top:1.6rem}#ko p,#ko li{word-break:keep-all;overflow-wrap:anywhere}
+/* JackPod bilingual typography */
+main h1{letter-spacing:-.02em}
+[lang="ko"]{font-family:"Apple SD Gothic Neo",system-ui,sans-serif}
+#ko h2,#ko h3,#ko-heading,#privacy-ko{letter-spacing:normal}
+
+/* JackPod Hangul webfont: Naver Nanum Gothic (OFL) */
+@font-face{font-family:"JackPod Nanum Gothic";src:url("https://hangeul.pstatic.net/hangeul_static/webfont/NanumGothic/NanumGothic.woff") format("woff");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+1100-11FF,U+3130-318F,U+A960-A97F,U+AC00-D7FF}
+@font-face{font-family:"JackPod Nanum Gothic";src:url("https://hangeul.pstatic.net/hangeul_static/webfont/NanumGothic/NanumGothicBold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+1100-11FF,U+3130-318F,U+A960-A97F,U+AC00-D7FF}
+[lang="ko"]{font-family:"JackPod Nanum Gothic",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif}
+
+/* Official JackPod identity */
+header{align-items:center}
+header .jackpod-brand{display:inline-flex;align-items:center;min-height:36px}
+header .jackpod-brand img{display:block;width:108px;height:auto}
+</style></head>
+<body><header><a class="jackpod-brand" href="index.html" aria-label="JackPod home"><img src="jackpod-ci.png" width="108" height="28" alt="JackPod"></a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="guide.html" aria-current="page">Getting Started</a><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a></nav></header>
+<main><h1>Getting Started</h1><p class="lead">Get familiar with JackPod before deploying real GPUs.</p>
+<p><a href="#ko" lang="ko">한국어 번역 ↓</a></p><h2>1. Explore the demo</h2><p>Open JackPod and select Demo Mode. Explore GPU selection, the Dashboard and History using simulated resources.</p><h2>2. Connect Runpod</h2><p>An API lets apps communicate with each other. JackPod needs a Runpod API key to connect to your account, check GPU availability, and manage Pods. Think of it as a pass that proves JackPod is allowed to access your account.</p><p>Create a key in a Runpod account you’re authorized to manage, then enter it in JackPod. Never send the key to support.</p><h2>3. Choose how JackPod looks for a GPU</h2>
+<p><strong>Multi-select:</strong> Pick several GPU candidates instead of waiting for a single model. Choose the first available option or the lowest available price among your picks.</p>
+<p><strong>JackPod Mode:</strong> Rank GPU candidates in your preferred order. JackPod starts with your top choice, then adds the next candidate at each interval you set while continuing to check your higher-ranked choices.</p>
+<h2>4. Check the deployment</h2><p>Review your GPU, template, disk settings and estimated cost before you click Start. If a request times out or the result is unclear, check your existing resources directly in Runpod before trying again.</p><h2>5. Check your Pod when you’re done</h2><p>Closing the JackPod window or quitting the app does not stop a running Pod.</p>
+<ul><li><strong>Stop</strong> the Pod if you plan to use it again.</li><li><strong>Terminate</strong> the Pod if you no longer need it. Back up important files first. Terminating deletes data on the Pod’s own disks.</li></ul>
+<p>Confirm the result in Runpod. Storage you keep can still incur charges.</p><p><a href="support.html">Troubleshooting and support</a></p>
+<section id="ko" lang="ko" aria-labelledby="ko-heading">
+<h2 id="ko-heading">시작하기</h2>
+<p class="lead">실제 GPU를 띄우기 전에 JackPod를 먼저 둘러보세요.</p>
+<h3>1. 데모 둘러보기</h3><p>JackPod를 열고 Demo Mode를 선택하세요. 모의 리소스로 GPU 선택, 대시보드, 작업 기록을 확인할 수 있습니다.</p>
+<h3>2. Runpod 연결하기</h3><p>API는 앱끼리 통신하는 방법입니다. JackPod가 GPU 재고를 확인하고 Pod를 관리하려면 먼저 Runpod API 키가 필요합니다. 이 키는 JackPod에 계정 접근 권한이 있음을 보여주는 출입증과 같습니다.</p><p>관리 권한이 있는 Runpod 계정에서 API 키를 만들어 JackPod에 입력하세요. 키를 고객지원에 보내지 마세요.</p>
+<h3>3. GPU를 찾는 방식 선택하기</h3>
+<p><strong>Multi-select:</strong> GPU 한 모델만 기다리지 말고 후보를 여러 개 선택하세요. 후보 중 가장 먼저 사용 가능한 GPU나, 사용 가능한 것 중 가장 저렴한 GPU를 고를 수 있습니다.</p>
+<p><strong>JackPod Mode:</strong> 원하는 순서대로 GPU 후보에 우선순위를 정하세요. 1순위부터 확인하고, 정해둔 간격마다 다음 순위를 탐색에 추가합니다. 앞선 순위도 계속 확인합니다.</p>
+<h3>4. 배포 전 확인하기</h3><p>Start 버튼을 누르기 전에 GPU, 템플릿, 디스크 설정, 예상 비용을 확인하세요. 요청 시간이 초과되거나 배포 여부가 불확실하면 다시 시도하기 전에 Runpod에서 기존 리소스를 직접 확인하세요.</p>
+<h3>5. 작업을 마치면 Pod 상태 확인하기</h3><p>JackPod 창을 닫거나 앱을 종료해도 실행 중인 Pod는 멈추지 않습니다.</p>
+<ul><li>나중에 다시 쓸 Pod는 <strong>Stop(정지)</strong>하세요.</li><li>더 쓸 일이 없다면 <strong>Terminate(삭제)</strong>하세요. Pod 자체 디스크의 데이터가 삭제되므로 중요한 파일은 먼저 백업하세요.</li></ul>
+<p>처리 결과는 Runpod에서 확인하세요. 남겨둔 스토리지에는 요금이 계속 나올 수 있습니다.</p><p><a href="support.html#ko">문제 해결 및 고객지원</a></p>
+</section>
+</main>
+<footer>JackPod for macOS · <a href="privacy.html">Privacy Policy</a> · <a href="support.html">Support</a></footer></body></html>

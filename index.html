@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>JackPod | GPU Manager for Runpod on Mac</title><meta name="description" content="Manage Runpod GPUs on your Mac. Choose GPUs to watch and see deployments, costs, and usage at a glance in JackPod."><style>:root{color-scheme:dark;--bg:#131416;--panel:#202123;--ink:#f6f1e9;--quiet:#c4bbb1;--line:#3f3934;--accent:#f2bb88}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.68 system-ui,-apple-system,sans-serif}header,main,footer{max-width:54rem;margin:auto;padding:1.3rem clamp(1.15rem,4vw,2rem)}header{display:flex;justify-content:space-between;align-items:baseline;gap:.85rem 1.5rem;flex-wrap:wrap;border-bottom:1px solid var(--line)}header>a{font-size:1.1rem;font-weight:700;color:var(--ink);text-decoration:none}nav{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;font-size:.91rem}a{color:var(--accent);text-underline-offset:.2em}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}a[aria-current]{color:var(--ink);font-weight:700}main{padding-block:clamp(2rem,8vw,5rem)}h1,h2{line-height:1.18}h1{font-size:clamp(2.5rem,8vw,5rem);letter-spacing:-.05em;margin:0 0 1rem}h2{font-size:1.35rem;margin:2rem 0 .5rem}p{max-width:68ch}p.lead{font-size:clamp(1.2rem,3.5vw,1.6rem);color:var(--quiet);margin:0 0 1.5rem}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;margin:2rem 0}.cards a,.pending{background:var(--panel);padding:1rem 1.2rem;border:1px solid var(--line);border-radius:.85rem}.cards span{display:block;color:var(--quiet);margin-top:.25rem}.muted,footer{color:var(--quiet);font-size:.9rem}footer{border-top:1px solid var(--line)}.draft{color:var(--accent);font-size:.78rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase}#ko{margin-top:3rem;padding-top:2rem;border-top:1px solid var(--line);scroll-margin-top:1rem}#ko-heading{font-size:clamp(2rem,6vw,3.5rem);letter-spacing:-.04em;margin-top:0}#ko h3{margin-top:1.6rem}#ko p,#ko li{word-break:keep-all;overflow-wrap:anywhere}
+/* JackPod bilingual typography */
+main h1{letter-spacing:-.02em}
+[lang="ko"]{font-family:"Apple SD Gothic Neo",system-ui,sans-serif}
+#ko h2,#ko h3,#ko-heading,#privacy-ko{letter-spacing:normal}
+
+/* JackPod Hangul webfont: Naver Nanum Gothic (OFL) */
+@font-face{font-family:"JackPod Nanum Gothic";src:url("https://hangeul.pstatic.net/hangeul_static/webfont/NanumGothic/NanumGothic.woff") format("woff");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+1100-11FF,U+3130-318F,U+A960-A97F,U+AC00-D7FF}
+@font-face{font-family:"JackPod Nanum Gothic";src:url("https://hangeul.pstatic.net/hangeul_static/webfont/NanumGothic/NanumGothicBold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+1100-11FF,U+3130-318F,U+A960-A97F,U+AC00-D7FF}
+[lang="ko"]{font-family:"JackPod Nanum Gothic",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif}
+
+/* Official JackPod identity */
+header{align-items:center}
+header .jackpod-brand{display:inline-flex;align-items:center;min-height:36px}
+header .jackpod-brand img{display:block;width:108px;height:auto}
+.coming-soon{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:.4rem .75rem;color:var(--quiet);font-size:.88rem;font-weight:650;margin:.3rem 0 .85rem}
+</style></head>
+<body><header><a class="jackpod-brand" href="index.html" aria-label="JackPod home"><img src="jackpod-ci.png" width="108" height="28" alt="JackPod"></a><nav aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="guide.html">Getting Started</a><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a></nav></header>
+<main><h1>JackPod</h1><p class="coming-soon">Coming soon to the Mac App Store</p><p class="lead">Manage Runpod GPUs with ease. See what’s running at a glance.</p>
+<p><a href="#ko" lang="ko">한국어 번역 ↓</a></p><p>JackPod is an independent macOS app that makes it easy to find available GPUs, set up a deployment, and monitor Pod status, runtime, and estimated cost from one dashboard.</p><div class="cards"><a href="guide.html">Getting Started<span>Explore the demo and connect Runpod.</span></a><a href="support.html">Get support<span>Troubleshoot deployments and purchases.</span></a></div><p class="muted">JackPod is not affiliated with Runpod. Runpod GPU and storage charges are separate.</p>
+<section id="ko" lang="ko" aria-labelledby="ko-heading">
+<h2 id="ko-heading">JackPod 소개</h2>
+<p class="lead">Runpod GPU를 쉽게 관리하고, 실행 상태를 한눈에 확인하세요.</p>
+<p>JackPod는 독립적으로 개발한 macOS 앱입니다. 사용 가능한 GPU를 찾고 배포를 설정한 뒤, Pod 상태·실행 시간·예상 비용을 대시보드 하나에서 확인할 수 있습니다.</p>
+<p class="coming-soon">Mac App Store 출시 예정</p><div class="cards"><a href="guide.html#ko">시작하기<span>데모를 둘러보고 Runpod에 연결하세요.</span></a><a href="support.html#ko">고객지원<span>배포와 구매 문제를 해결하세요.</span></a></div>
+<p class="muted">JackPod는 Runpod의 공식 앱이 아닙니다. Runpod GPU와 스토리지 사용료는 별도입니다.</p>
+</section>
+</main>
+<footer>JackPod for macOS · <a href="privacy.html">Privacy Policy</a> · <a href="support.html">Support</a></footer></body></html>
