@@ -51,9 +51,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 body.landscape-play{overflow:hidden;background:#141412}
 .landscape-play::before,.landscape-play>header,.landscape-play>footer,.landscape-play .hero-head,.landscape-play .demo-note,.landscape-play .release-cta{display:none}
 .landscape-play .demo-intro{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.landscape-play .play-bar{display:flex;align-items:center;justify-content:space-between;gap:.4rem;position:fixed;top:0;left:0;right:0;z-index:2;padding:0 .85rem;min-height:44px;font-size:.78rem;color:var(--quiet)}
+.landscape-play .play-bar{display:flex;align-items:center;justify-content:space-between;gap:.4rem;position:fixed;top:var(--play-top,0px);left:var(--play-left,0px);width:var(--play-vw,100%);z-index:2;padding:0 .85rem;min-height:44px;font-size:.78rem;color:var(--quiet)}
 .landscape-play .play-bar a{display:inline-flex;gap:.35rem;align-items:center;min-height:44px}
-.landscape-play #demo{--play-width:min(calc(100dvw - 20px),calc((100dvh - 64px) * 1.40625),902px);position:fixed;top:calc(50% + 22px);left:50%;width:var(--play-width);margin:0;transform:translate(-50%,-50%);border-radius:10px}
+.landscape-play #demo{--play-width:min(calc(100dvw - 20px),calc((100dvh - 64px) * 1.40625),902px);position:fixed;top:var(--play-cy,calc(50% + 22px));left:var(--play-cx,50%);width:var(--play-fit,var(--play-width));margin:0;transform:translate(-50%,-50%);border-radius:10px}
 .landscape-play .demo-titlebar{display:none}
 .landscape-play .demo-scroll{position:relative;overflow:hidden;aspect-ratio:900/640}
 .landscape-play .demo-scroll iframe{position:absolute;top:0;left:0;width:900px;min-width:900px;max-width:none;height:640px;transform:scale(var(--demo-scale,1));transform-origin:top left;pointer-events:auto}
@@ -65,14 +65,37 @@ body.landscape-play{overflow:hidden;background:#141412}
 <h2 id="demo-heading">Take JackPod <em>for a spin</em>.</h2>
 </div>
 <div class="play-bar" hidden><a href="gallery.html#demo-heading">‹ Back <span lang="ko">돌아가기</span></a><span>No real charges · <span lang="ko">실제 과금 없음</span></span></div>
-<section id="demo" aria-labelledby="demo-heading"><div class="demo-titlebar"><span class="demo-dots" aria-hidden="true"></span>JackPod<a class="demo-expand" href="gallery.html?play=landscape" aria-label="Open landscape demo / 가로로 체험"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9 4 4m0 4V4h4m7 5 5-5m-4 0h4v4M9 15l-5 5m4 0H4v-4m11-1 5 5m0-4v4h-4"/></svg></a></div><div class="demo-scroll"><iframe src="jackpod-demo.html?v=demo-gpu100-3" title="Interactive JackPod demo" sandbox="allow-scripts"></iframe></div></section>
+<section id="demo" aria-labelledby="demo-heading"><div class="demo-titlebar"><span class="demo-dots" aria-hidden="true"></span>JackPod<a class="demo-expand" href="gallery.html?play=landscape&amp;v=keypad-fit" aria-label="Open landscape demo / 가로로 체험"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9 4 4m0 4V4h4m7 5 5-5m-4 0h4v4M9 15l-5 5m4 0H4v-4m11-1 5 5m0-4v4h-4"/></svg></a></div><div class="demo-scroll"><iframe src="jackpod-demo.html?v=demo-gpu100-3" title="Interactive JackPod demo" sandbox="allow-scripts"></iframe></div></section>
 <p class="demo-note">No real deployments or charges. Prices are illustrative.<br><span lang="ko">실제 배포 및 과금 없음. 표시 금액은 예시입니다.</span></p>
 <section class="release-cta" aria-labelledby="release-heading"><h2 id="release-heading">JackPod for macOS</h2><p class="coming-soon">Coming soon to the Mac App Store</p><p lang="ko">Mac App Store 출시 예정</p></section>
 </main><footer>JackPod for macOS · <a href="guide.html">Getting Started</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy Policy</a></footer>
 <script>(()=>{
  const frame=document.querySelector('#demo iframe');if(!frame)return;
  const scroll=frame.parentElement,phone=matchMedia('(max-width:700px)'),play=document.body.classList.contains('landscape-play');
- if(play)document.querySelector('.play-bar').hidden=false;
+ if(play){
+  const bar=document.querySelector('.play-bar'),box=document.querySelector('#demo'),vv=window.visualViewport;
+  const portrait=matchMedia('(orientation:portrait)');
+  bar.hidden=false;
+  const sync=()=>{
+   const w=vv?.width||innerWidth,h=vv?.height||innerHeight,x=vv?.offsetLeft||0,y=vv?.offsetTop||0;
+   const barHeight=44,usableW=Math.max(1,w-20),usableH=Math.max(1,h-barHeight-20),ratio=900/640;
+   const fitW=Math.min(902,portrait.matches?usableH:usableW,(portrait.matches?usableW:usableH)*ratio);
+   box.style.setProperty('--play-fit',fitW+'px');
+   box.style.setProperty('--play-cx',(x+w/2)+'px');
+   box.style.setProperty('--play-cy',(y+(h+barHeight)/2)+'px');
+   bar.style.setProperty('--play-top',y+'px');
+   bar.style.setProperty('--play-left',x+'px');
+   bar.style.setProperty('--play-vw',w+'px');
+  };
+  let pending=0;
+  const schedule=()=>{cancelAnimationFrame(pending);pending=requestAnimationFrame(sync);};
+  vv?.addEventListener('resize',schedule,{passive:true});
+  vv?.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule,{passive:true});
+  window.addEventListener('pageshow',schedule);
+  portrait.addEventListener('change',schedule);
+  sync();
+ }
  const fit=()=>{
   const compact=phone.matches;
   if(play){
