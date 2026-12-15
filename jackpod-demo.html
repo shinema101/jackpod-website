@@ -1,0 +1,592 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; script-src 'sha256-Gh3AF1H7C/VZjeyzySPzGyNu7XZJ5inVOA4YWQHvICQ=' 'sha256-vcO0V+CUUETOTXh/HmiF/L9wVHhYcSDjh056ALmf2Wc='; style-src 'unsafe-inline'"><title>JackPod</title><style>
+:root{color-scheme:dark;--bg:#141412;--panel:#211f1a;--line:#3d382f;--fg:#e9e3d9;--muted:#a39886;--gold:#d5ac78;--red:#d39682;--blue:#a4bdc1}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:13px -apple-system,BlinkMacSystemFont,Arial,sans-serif}button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:#2b2822;border:1px solid #494135;border-radius:7px;padding:8px 12px}button:hover:not(:disabled){filter:brightness(1.17)}button:disabled{opacity:.4;cursor:default}input,select{border:1px solid #484035;background:#171612;padding:7px 9px;border-radius:6px}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold)}main{padding:15px 18px;max-width:1000px;margin:auto}header,.row,.nav,.metrics,.buttons{display:flex;align-items:center;gap:10px}header{justify-content:space-between;margin-bottom:13px}header button{background:none;border-color:transparent;color:var(--muted);padding:5px 9px}header button:hover{color:var(--fg)}.logo{width:133px;height:32px;display:block}.nav{gap:3px}.panel{background:linear-gradient(145deg,#24211b,#1d1c18);border:1px solid var(--line);border-radius:10px;padding:13px;min-width:0}.money{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px}.money .panel{padding:10px 13px}.eyebrow,h2{font-size:10px;letter-spacing:1.9px;color:#c2b29b;font-weight:650;margin:0 0 8px;text-transform:uppercase}strong.big{font-size:27px;letter-spacing:-.7px;font-variant-numeric:tabular-nums}.gold{color:var(--gold)}.muted,small{color:var(--muted)}small{font-size:10px}.split{display:grid;grid-template-columns:1.08fr 1fr;gap:10px}.polling{display:flex;align-items:center;gap:14px;min-height:137px}.ring{--progress:0deg;flex:0 0 135px;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:conic-gradient(var(--gold) var(--progress),#403c33 0)}.ring>div{width:calc(100% - 12px);height:calc(100% - 12px);border-radius:50%;display:grid;align-content:center;justify-items:center;gap:5px;background:radial-gradient(#22211c,#1a1916);box-shadow:inset 0 0 12px #090907}.ring strong{font-size:31px}.pollstats{flex:1;min-width:0}.pollstats>div+div{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.pollstats strong{display:block;font-size:24px;margin-top:3px}.status{font-size:19px;font-weight:650;display:flex;align-items:center;gap:8px}.dot{width:8px;height:8px;background:#8a8171;border-radius:50%;display:inline-block}.dot.running{background:#91ba8d}.dot.monitor{background:var(--gold)}.dot.error{background:var(--red)}.detail{display:grid;grid-template-columns:1fr auto;gap:5px 8px;margin-top:10px;border-top:1px solid var(--line);padding-top:9px;font-size:11px}.detail>span:nth-child(2n){text-align:right}.cloud{color:var(--gold);background:#392c20;border-radius:4px;padding:2px 5px}.cloud.secure{color:var(--blue);background:#29383b}.buttons{margin-top:10px;gap:8px}.buttons button{flex:1;font-weight:650;padding:11px 5px}.start{background:linear-gradient(#d6b17f,#af8859);color:#24190f;border-color:#bda178}.stop{background:#343b3e;color:#c5d0d2;border-color:#515c60}.terminate{background:#38231e;color:#e1a38d;border-color:#71453a}.foot{font-size:10px;color:#968977;margin-top:9px}.page[hidden]{display:none}.pagehead{display:flex;align-items:center;gap:10px;margin:3px 0 12px}.pagehead h1{font-size:21px;margin:0}.pagehead button{background:none;border:0;color:var(--gold);padding:4px 6px}.spacer{flex:1}.toolbar{display:flex;align-items:center;gap:8px;margin-bottom:8px}.toolbar label{font-size:11px;color:var(--muted)}.clouds{display:flex;gap:8px;margin-bottom:9px}.clouds button{flex:1;color:#a99e8d}.clouds .selected.community{background:#392c20;border-color:#b28d61;color:var(--gold)}.clouds .selected.secure{background:#28383b;border-color:#64888d;color:var(--blue)}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;max-height:185px;overflow:auto;padding-right:3px}.gpu{text-align:left;padding:6px 8px;min-height:49px;background:#26241f;display:block}.gpu.selected{background:#392e22;border-color:#bd9869}.gpu b{font-size:12px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gpu .row{justify-content:space-between;gap:2px;margin-top:3px}.gpu small{font-size:9px}.gpu .avail{color:#93b18a}.gpu .price{color:var(--gold);font-size:11px;font-weight:bold}.disk{margin-top:8px;padding:9px 11px}.disk input[type=range]{width:100%;padding:0;accent-color:#c69e6c}.cost{display:flex;gap:20px;justify-content:space-between;align-items:center;font-size:11px}.settings .panel{padding:7px 11px;margin-bottom:7px}.settings .row{justify-content:space-between;min-height:23px}.settings .row+.row{border-top:1px solid var(--line);padding-top:5px;margin-top:4px}.settings input[type=password]{width:190px}.settings input[type=checkbox]{accent-color:#b48e62}.historylog{max-height:258px;overflow:auto;white-space:pre-wrap;word-break:break-word;font:11px/1.7 ui-monospace,Menlo,monospace;color:#c9bdad}.usage{display:grid;grid-template-columns:52px 1fr 35px;gap:5px;align-items:center;margin-top:5px;font-size:10px;color:var(--muted)}.bar{height:4px;border-radius:5px;background:#3d382f;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}#toast{position:fixed;bottom:10px;left:16px;right:16px;background:#3a2f24;border:1px solid #7c6347;border-radius:8px;padding:10px;z-index:5;display:none}#toast.show{display:block}dialog{background:#27221b;color:var(--fg);border:1px solid #77604a;border-radius:10px;width:min(430px,95%);padding:20px}dialog::backdrop{background:#0009}.about{text-align:center}.about img{width:96px;border-radius:20px}.about h1{font-size:28px}.link{padding:0;border:none;background:none;color:var(--gold);text-decoration:underline}.warn{color:var(--red)}@media(max-width:590px){main{padding:10px}.ring{flex-basis:100px}.polling{gap:8px}.pollstats strong{font-size:19px}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.nav button{padding:4px}.detail{font-size:10px}}
+.detail>*:nth-child(even){justify-self:end;text-align:right}.detail .cloud{justify-self:end}.split>.panel{min-height:225px}.logo{width:151px}.cards{max-height:265px}.gpu.selected{border-color:#d5ac78}.toolbar{flex-wrap:wrap}.keyguide{margin:8px 0;color:var(--muted);line-height:1.55}.keyguide table{width:100%;border-collapse:collapse;font-size:12px}.keyguide td,.keyguide th{padding:5px;text-align:left;border-bottom:1px solid var(--line)}.template-list{max-height:245px;overflow:auto;display:grid;gap:5px}.template-list button{text-align:left}.template-list .selected{border-color:var(--gold)}.auth-note{font-size:11px;color:var(--muted)}#notice:empty{display:none}#lastHour.unavailable{font-size:19px}.money .panel{min-height:90px;padding:16px}.split>.panel{min-height:265px}.polling{min-height:190px}.ring{flex-basis:160px}.pollstats strong{font-size:28px}.buttons button{padding:14px 5px}.detail{font-size:12px;gap:8px 10px}.status{font-size:22px}.gpu{min-height:51px}.cards{max-height:257px}.settings .panel{padding:10px 12px}.settings .row{min-height:25px}.historylog{max-height:350px}.gpu-options{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:5px 0}.gpu-options label{color:var(--muted);font-size:11px}nav button.active{color:var(--fg);border-bottom-color:var(--gold)}
+
+[hidden]{display:none!important}main{height:100vh;max-width:none;display:flex;flex-direction:column;padding:15px 18px;overflow:hidden}header{flex:none}section.page{min-height:0;flex:1;overflow:auto}#dashboard:not([hidden]),#gpu:not([hidden]){display:flex;flex-direction:column}#dashboard .money{flex:none}#dashboard .split{flex:1;min-height:0;grid-template-columns:1.04fr 1fr}#dashboard .split>.panel{min-height:0;display:flex;flex-direction:column}#dashboard .polling{flex:1;min-height:145px}#dashboard .ring{flex-basis:clamp(125px,21vw,185px)}#dashboard .buttons{flex:none;margin-top:12px}#dashboard .detail{gap:7px 12px;align-items:center}#dashboard .detail>*:nth-child(even){justify-self:end;text-align:right;max-width:100%;overflow-wrap:anywhere}#dashboard .detail .total-label,#dashboard .detail .total-value{border-top:1px solid var(--line);padding-top:9px;align-self:stretch}#dashboard .detail .total-value{font-size:19px}#dashboard .detail .total-label{font-size:13px;color:var(--fg)}#gpu .cards{flex:1;min-height:65px;max-height:none;align-content:start;grid-auto-rows:minmax(63px,auto);gap:7px}#gpu .pagehead,#gpu .clouds,#gpu .toolbar,#gpu .gpu-options,#gpu .disk{flex:none}#gpu .disk{margin-top:10px}#gpu .disk .template-row{padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid var(--line)}#gpu .disk .template-row button{padding:5px 8px;max-width:66%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#gpu .foot:empty,#catalogTime:empty,#keyStatus:empty{display:none}.clouds .secure{background:#222d31;color:#9bb3ba;border-color:#40545b}.clouds .selected.secure{background:#304247;color:#c2d9dd;border-color:#829ca2}.keychain-note{font-size:10px;margin-left:5px}.connected{color:#92b48a}.sound-controls{display:flex;align-items:center;gap:10px}.sound-controls button{padding:4px 8px}.settings .row+.row{border:0;padding-top:0;margin-top:0}.settings .panel>.row+.row{border-top:1px solid var(--line);padding-top:7px;margin-top:7px}.settings .panel{padding:12px}.settings .row{min-height:29px}.keyguide{margin:12px 0}.keyguide summary{cursor:pointer;color:#d3b28a}.settings input[type=password]{width:190px}#dashboard .split{overflow:auto}#dashboard .split>.panel{min-height:285px}#dashboard .split{min-height:285px}#dashboard .detail b{min-width:0}#dashboard #selectedGpu{font-size:12px}#dashboard .foot{margin-top:7px}.gpu-options{gap:12px}.gpu-options input{accent-color:var(--gold)}
+#dashboard .detail .total-label{position:relative}#dashboard .detail .total-label:after{content:"";position:absolute;right:-12px;top:-1px;width:12px;border-top:1px solid var(--line)}
+/* Beta 1.1.3: one continuous light envelope for panel, ring and inner glow. */
+#dashboard .split>.panel:first-child{background:radial-gradient(ellipse at 29% 45%,#492b20 0%,#38251d 26%,#251f19 59%,#1b1a17 100%);position:relative;isolation:isolate;overflow:hidden}
+#pollPanel{--stellar-light:0}
+#pollPanel::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 29% 45%,#a6562d 0%,#713b25 27%,#3e281d 60%,#1b1a17 100%);opacity:var(--stellar-light)}
+#dashboard .ring{flex-basis:clamp(125px,22vw,204px);position:relative;isolation:isolate}
+#pollPanel .ring::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;background:conic-gradient(from -30deg,#d0884a,#ffe0a5,#cd8047,#ffcd8c,#d0884a);box-shadow:0 0 16px #ffe0a6dd,0 0 40px #efad6abb,0 0 76px #da784970;opacity:var(--stellar-light)}
+#pollPanel .ring>div{position:relative;isolation:isolate;z-index:1}
+#pollPanel .ring>div::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:radial-gradient(#34251b,#1b1814);box-shadow:inset 0 0 18px #100b08;opacity:var(--stellar-light)}
+#pollPanel.stellar #countdown{color:#ffda9e}
+#pollPanel #countdown{text-shadow:0 0 17px rgba(247,180,109,var(--stellar-light))}
+#pollPanel.stellar #checks{color:#d4ab7d}
+.panel{border-radius:12px}button{border-radius:8px}dialog{border-radius:13px}
+#welcome:not([hidden]){display:flex;align-items:center;justify-content:center;text-align:center}#welcome .welcome-body{max-width:420px;width:100%;padding:20px}#welcome img{width:112px;height:112px;object-fit:contain}#welcome h1{font-size:26px;margin:12px 0 8px}#welcome p{color:var(--muted);line-height:1.55;margin:0 0 22px}#welcome button{width:100%;max-width:280px;font-weight:650;padding:13px}#welcome .welcome-mark{width:182px;height:auto;display:block;margin:8px auto 14px}#welcomeStatus{display:block;margin-top:12px}#keyNameCopy,#secretNameCopy{padding:3px 6px;margin-left:6px;font-size:10px;vertical-align:middle}.sound-controls select{min-width:105px}.template-list button small{display:block;margin-top:3px}#defaultTemplate{margin-top:10px}#templateList{max-height:none}.settings .keyguide table td:not(:first-child),.settings .keyguide table th:not(:first-child){text-align:center}.settings .keyguide table td:nth-child(2),.settings .keyguide table td:nth-child(3){color:var(--gold)}
+.settings .keyguide p{margin:6px 0}.settings .keyguide td,.settings .keyguide th{padding:4px 5px}.settings .keyguide{margin:9px 0}.settings .keyguide .row button{padding:6px 9px}
+
+.demo-tag{font-size:10px;color:#d5ac78;letter-spacing:1px;border:1px solid #785a3b;border-radius:5px;padding:4px 7px;white-space:nowrap}.demo-tag[hidden]{display:none}.money-note{display:block;font-size:11px;color:#b0a18c;margin-top:5px}.demo-account{padding:12px;color:#c7ad89}.cost-control .row{gap:12px}.cost-control .row+ .row{border-top:1px solid var(--line);margin-top:9px;padding-top:9px}.cost-control input[type=number]{width:100px}.cost-control small{display:block;margin-top:3px}.demo-action{background:transparent;border:0;color:var(--gold);font-size:12px}.demo-action:hover{text-decoration:underline}.money{grid-template-columns:1fr 1fr 1fr}.money .big{font-size:25px}#demoWelcome{margin-top:2px}.cost-control .row label{flex:1}.cost-control .row select{max-width:155px}.cost-control .row input[type=checkbox]{flex-shrink:0}
+
+#usage{max-height:100px;overflow:auto;padding-right:3px}#usage .usage:nth-child(2n) .bar i{background:#a4bdc1}
+
+#demoToggle{background:#29241d;border:1px solid #71583e;padding:7px 12px;border-radius:8px}#demoToggle:hover{text-decoration:none;border-color:var(--gold)}#runtimeClock{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#c7ad89;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}#dashboard .split{flex:1 0 auto;min-height:350px;overflow:visible;align-items:stretch}#dashboard .split>.panel{min-height:350px;min-width:0}#dashboard #usage{max-height:116px;overflow:auto}#dashboard .detail{gap:5px 12px}#dashboard #checks:empty{display:none}#dashboard #notice{flex:none}#dashboard .buttons{margin-top:10px}
+.menu-display-row{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)}.menu-display-options{display:grid;grid-template-columns:repeat(2,minmax(125px,1fr));gap:9px 22px}.menu-display-options label{display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:12px;color:var(--fg)}.menu-display-options input{margin:0}.menu-display-row+ .row{border-top:1px solid var(--line)}@media(max-width:580px){.menu-display-row{align-items:flex-start;flex-direction:column}}
+.alert-choice{display:flex;align-items:center;gap:12px;margin-left:auto}.alert-choice select{min-width:116px}.alert-choice input{flex:none;margin-right:0}
+#priorityPanel{flex:none;margin-bottom:7px;padding:9px 12px}#priorityList{display:grid;gap:3px;margin:5px 0}#priorityList .row{gap:5px}#priorityList button{padding:2px 6px}.storage{flex:none;margin-top:7px;padding:10px 12px}.storage .row+.row{margin-top:7px}.storage small{display:block;margin-top:5px}#gpu .cards{min-height:100px;flex:1 0 100px;max-height:265px;overflow:auto}#gpu{overflow:auto}#notificationPermission{flex:1}#notificationSettings,#notificationTest{padding:5px 8px}#dashboard #selectedStorage{font-size:11px}#dashboard #notice:empty{display:none}#dashboard .split,#dashboard .split>.panel{min-height:330px}#gpuSearch{padding:5px 7px}.compat-label{font-size:10px;display:block;margin-top:3px}.compat-bad{color:var(--red)}.compat-good{color:#a4bd9a}
+
+/* Beta 2.3.2: compact settings and GPU cards; no change to dashboard/stellar. */
+#gpu .cards{grid-auto-rows:minmax(74px,auto);align-items:stretch;align-content:start;min-height:155px;flex:1 0 155px}
+#gpu .gpu{min-height:74px;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:3px;overflow:hidden;padding:7px 8px}
+#gpu .gpu .gpu-title{display:flex;align-items:baseline;gap:5px;min-width:0;width:100%}
+#gpu .gpu .gpu-title b{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gpu .gpu .gpu-title small{flex:none;white-space:nowrap}
+#gpu .gpu .row{width:100%;margin:0;min-width:0}
+#gpu .gpu .compat-label{margin:0;line-height:1.2;max-width:100%;overflow-wrap:anywhere}
+#gpu .gpu .price{flex:none;white-space:nowrap}
+#priorityPanel{padding:7px 10px}#priorityList{gap:2px 12px;grid-template-columns:repeat(2,minmax(0,1fr))}#priorityList .row{min-height:23px}
+#priorityList .row small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#priorityList .row button{flex:none}#selectionCount{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gpu .gpu-options #strategy{max-width:155px}#gpu .cards[aria-busy=true] .gpu{opacity:.55}
+#notificationSettings{padding:4px 8px;margin-left:auto}
+#alertSoundRow{flex-wrap:wrap;gap:6px 10px}.sound-controls{gap:7px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
+#soundVolumeControl{display:flex;gap:6px;align-items:center;flex:none}
+#soundVolume{appearance:none;-webkit-appearance:none;width:132px;height:18px;border:0;padding:0;margin:0;background:transparent;cursor:pointer;accent-color:var(--gold);--volume:100%}
+#soundVolume::-webkit-slider-runnable-track{height:4px;border-radius:5px;background:linear-gradient(to right,var(--gold) 0%,var(--gold) var(--volume),#494237 var(--volume),#494237 100%)}
+#soundVolume::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:12px;height:12px;margin-top:-4px;border:1px solid #a78963;border-radius:50%;background:#e4d2b7}
+#soundVolume:disabled{opacity:.5;cursor:default}#soundVolumeText{min-width:31px;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:640px){#soundVolume{width:95px}#gpu .cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Beta 2.3.4: stable dashboard columns, independent Priority and drag handles. */
+#dashboard .detail{grid-template-columns:max-content minmax(0,1fr);gap:5px 10px}
+#dashboard .detail>*:nth-child(odd){white-space:nowrap}
+#dashboard .detail>*:nth-child(even){min-width:0;max-width:100%}
+#dashboard #selectedGpu{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+#priorityList{grid-template-columns:minmax(0,1fr);gap:3px}
+#priorityList .row{min-height:27px;padding:3px 6px;border:1px solid transparent;border-radius:5px;gap:8px}
+#priorityList .row[draggable=true]{cursor:grab}#priorityList .row.drag-over{border-color:var(--gold);background:#392e22}
+#priorityList .row:focus-visible{outline:1px solid var(--gold)}#priorityList b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+#priorityList .grip{color:var(--muted);font-size:15px;flex:none}#priorityList .rank{color:var(--gold);min-width:16px;flex:none;font-variant-numeric:tabular-nums}
+#priorityList .timing{flex:none;white-space:nowrap;margin-left:auto}#priorityNote{color:var(--fg);display:block;line-height:1.5}
+#gpu .gpu-options label{white-space:nowrap}#selectionCount{margin-left:auto}
+
+/* Beta 2.3.5: branded JackPod Mode, side-by-side selection and compact dashboard. */
+#jackModeToggle{display:flex;align-items:center;gap:5px;white-space:nowrap;padding:6px 10px;border:1px solid #64503a;border-radius:7px;color:var(--gold);font-weight:650;background:#29231c;cursor:pointer}
+#jackModeToggle.selected{background:#392e22;border-color:var(--gold)}#jackModeToggle input{margin:0}
+#gpuSelectionLayout{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:8px;flex:none;min-width:0}
+#gpuSelectionLayout.jack-mode{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+#gpuSelectionLayout.jack-mode .cards{grid-template-columns:repeat(2,minmax(0,1fr));max-height:clamp(165px,calc(100vh - 445px),245px);min-height:65px}
+#priorityPanel{margin:0;padding:9px 10px;border-color:#665039;min-width:0;align-self:stretch;display:flex;flex-direction:column}
+.jackModeHeading{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:5px}.jackModeHeading h2{margin:0;white-space:nowrap;color:var(--gold);letter-spacing:.6px}.jackModeHeading #priorityNote{font-size:10px;color:var(--muted);line-height:1.3;flex:1;min-width:145px}
+#priorityList{flex:1;align-content:start;margin:0 0 6px}#priorityList .row{min-height:22px;padding:1px 6px}#priorityList b{flex:1}.jackModeInterval{border-top:1px solid var(--line);padding-top:6px;margin-top:auto}.jackModeInterval select{padding:4px 7px}
+#dashboard #selectedGpuGroup{display:flex;gap:7px;align-items:baseline;justify-content:flex-end;min-width:0;max-width:100%}#dashboard #selectedGpu{min-width:0}#selectedGpuMode{color:var(--gold);font-size:10px;white-space:nowrap;flex:none}
+@media(max-height:680px){#gpu .pagehead{margin-bottom:8px}#gpu .clouds{margin-bottom:6px}#gpu .toolbar{margin-bottom:5px}#gpu .disk{margin-top:7px}#gpu .storage{margin-top:5px}}
+@media(max-width:620px){#gpuSelectionLayout.jack-mode{grid-template-columns:minmax(0,1fr)}#gpuSelectionLayout.jack-mode .cards{grid-template-columns:repeat(3,minmax(0,1fr));max-height:180px}#dashboard #selectedGpuGroup{flex-wrap:wrap;gap:2px 7px}}
+
+/* Beta 2.3.6: full-row drag target, permission state and silent deployment lock. */
+#notificationSettings.permission-allowed{background:#293126;border-color:#53634c;color:#b1c6a3}
+#history .pagehead #copyHistory,#history .pagehead #exportHistory{border:1px solid var(--line);background:#29251f;padding:5px 9px;color:var(--gold);white-space:nowrap}
+#priorityList .row[draggable=true],#priorityList .row[draggable=true] *{cursor:grab;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+#priorityList .row[draggable=true]{-webkit-user-drag:element}
+#priorityList .row[draggable=true] > *{pointer-events:none}
+#priorityList .row[draggable=true]:active{cursor:grabbing}
+.gpu.cuda-incompatible{opacity:.64;background:#211e1a;border-color:#493a32}.gpu.cuda-incompatible .compat-label{color:var(--red)}
+#gpu.config-dimmed .clouds,#gpu.config-dimmed .toolbar,#gpu.config-dimmed .gpu-options,#gpu.config-dimmed #gpuSelectionLayout,#gpu.config-dimmed .disk,#gpu.config-dimmed .storage,#gpu.config-dimmed #gpuSearch,#templates.config-dimmed .toolbar,#templates.config-dimmed .template-list,#templates.config-dimmed .auth-note,#templates.config-dimmed #defaultTemplate,#templates.config-dimmed #moreTemplates{opacity:.48;cursor:default}
+#gpu.config-dimmed :disabled,#templates.config-dimmed :disabled{opacity:1;cursor:default}
+#gpu.config-dimmed #jackModeToggle,#gpu.config-dimmed #priorityList .row{cursor:default}
+/* Beta 2.3.7: shared catalog/panel height; persistent row selection. */
+#gpuCatalogViewport{display:contents}
+@media(min-width:621px){#gpuSelectionLayout.jack-mode{align-items:stretch}#gpuSelectionLayout.jack-mode #gpuCatalogViewport{display:block;position:relative;min-height:165px;min-width:0}#gpu #gpuSelectionLayout.jack-mode .cards{position:absolute;inset:0;max-height:none;min-height:0;align-content:start;grid-auto-rows:minmax(74px,max-content);scroll-padding-block:4px}}
+#priorityList:focus{outline:none}#priorityList .row.priority-selected{border-color:var(--gold);background:#392e22}#priorityList .row.drag-over:not(.priority-selected){border-color:#9c805f;background:#2e281f}#priorityList .row.priority-selected:active{cursor:grabbing}
+#priorityList .row{display:grid;grid-template-columns:14px 18px minmax(0,1fr) auto;align-items:center;column-gap:6px;min-width:0}
+#priorityList .row b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;font-size:12px;line-height:1.25}
+#priorityList .rank{font-variant-numeric:tabular-nums;color:var(--muted)}
+#priorityList .grip{color:var(--muted)}
+/* Beta 2.3.8: independent favorite control, no nested buttons. */
+#gpu .gpu-card{position:relative;min-width:0;display:flex;min-height:74px}
+#gpu .gpu-card>.gpu{width:100%;flex:1;min-width:0}
+#gpu .gpu-card .gpu-title{padding-right:23px}
+#gpu .gpu-favorite{position:absolute;top:5px;right:5px;padding:0;width:24px;height:24px;display:grid;place-items:center;background:transparent;border:1px solid transparent;color:var(--muted);border-radius:5px;line-height:1}
+#gpu .gpu-favorite svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.5;fill:none;pointer-events:none}
+#gpu .gpu-favorite[aria-pressed=true]{color:var(--gold)}
+#gpu .gpu-favorite[aria-pressed=true] svg{fill:currentColor}
+#gpu .gpu-favorite:hover:not(:disabled),#gpu .gpu-favorite:focus-visible{border-color:var(--gold);background:#3b3023}
+#gpu .toolbar label:has(#favoritesOnly){white-space:nowrap}
+/* Beta 2.3.9: retain ranked candidates and flag verified CUDA incompatibility. */
+#priorityList .row.cuda-warning b{color:var(--red)}
+#priorityList .row .cuda-warning-icon{width:18px;height:18px;flex:none;display:grid;place-items:center;color:var(--red);pointer-events:auto;cursor:help}
+#priorityList .row[draggable=true] .cuda-warning-icon{pointer-events:auto;cursor:help}
+#priorityList .cuda-warning-icon svg{width:15px;height:15px;pointer-events:none}
+#priorityCudaTooltip{position:fixed;z-index:1000;max-width:min(265px,calc(100vw - 16px));padding:9px 11px;background:#302a23;border:1px solid #755b4b;border-radius:7px;box-shadow:0 4px 15px #0008;pointer-events:none;line-height:1.4;color:var(--fg);font-size:11px}
+#priorityCudaTooltip b{display:block;color:var(--red);margin-bottom:3px;font-size:12px}
+#priorityCudaTooltip[hidden]{display:none}
+#priorityList .priority-empty{color:var(--muted);font-size:12px;min-height:100px;display:flex;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+
+#storageRateDetails{border-top:1px solid var(--line);margin-top:8px;padding-top:7px}#storageRateDetails .row+.row{margin-top:4px}#storageSize{font-size:15px}#selectedStorage{font-weight:600}#selectedStorage .gold{font-weight:700}#storageFees{white-space:normal} 
+#existingStorageBlock{border-top:1px solid var(--line);margin-top:8px;padding-top:7px;font-size:11px}#existingStorageBlock .row{gap:5px}#combinedRow{margin-top:4px}#combinedRate{font-size:17px}.storage-info{font-size:12px;padding:0 3px;background:none;border:none;color:var(--muted);cursor:help}.storage-info:hover,.storage-info:focus-visible{color:var(--gold);outline:none}#storageInfoTooltip{position:fixed;z-index:1001;max-width:min(390px,calc(100vw - 20px));max-height:calc(100vh - 20px);overflow:auto;overflow-wrap:anywhere;padding:10px 12px;background:#302a23;border:1px solid #755b4b;border-radius:8px;box-shadow:0 5px 18px #0009;pointer-events:none;line-height:1.45;color:var(--fg);font-size:11px}#storageInfoTooltip[hidden]{display:none}#storageInfoTooltip b{display:block;color:var(--gold);font-size:12px;margin-bottom:5px}#storageInfoTooltip .storage-tip-item{padding:3px 0;border-top:1px solid #ffffff18}#storageInfoTooltip small{display:block;margin-top:6px;color:var(--muted);font-size:10px}
+/* Beta 2.5.1: settings and credential recovery; only catalog/exceptional details scroll. */
+main{padding:11px 16px 12px}header{margin-bottom:9px}
+#dashboard:not([hidden]){overflow:hidden}
+#dashboard .money{gap:8px;margin-bottom:8px}
+#dashboard .money .panel{min-height:0;padding:10px 13px}
+#dashboard .money h2{margin-bottom:5px}#dashboard .money-note{margin-top:3px}
+#dashboard .split{flex:1 1 0;min-height:0;overflow:hidden;gap:8px}
+#dashboard .split>.panel{min-height:0;padding:11px 13px}
+#dashboard .split>.panel:last-child{overflow:auto;overscroll-behavior:contain}
+#dashboard .split h2{margin-bottom:5px}#dashboard .status{font-size:21px}
+#dashboard .detail{margin-top:7px;padding-top:6px;gap:4px 10px}
+#dashboard #selectedTemplate{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dashboard .detail .total-label,#dashboard .detail .total-value{padding-top:6px}
+#dashboard .detail .total-label:after{width:10px;right:-10px}
+#dashboard #existingStorageBlock{margin-top:6px;padding-top:5px}
+#dashboard #combinedRow{margin-top:3px}
+#dashboard .polling{min-height:0;overflow:hidden}
+#dashboard .ring{flex-basis:clamp(92.88px,min(22.68vw,32.4vh),220.32px)}
+#dashboard .buttons{margin-top:8px;flex:0 0 auto}#dashboard .buttons button{padding:10px 5px}
+#dashboard #notice{max-height:44px;overflow:auto;margin-top:5px;flex:none}
+#dashboard #adopt,#dashboard #review{flex:none;align-self:flex-start}
+#dashboard #usage{max-height:90px;overflow:auto}
+#gpu .pagehead{margin:0 0 7px}#gpu .clouds{margin-bottom:6px}#gpu .clouds button{padding:6px 10px}
+#gpu .toolbar{margin-bottom:4px}#gpu .toolbar select,#gpu .gpu-options select{padding:3px 6px}
+#gpu .gpu-options{margin:3px 0 5px}#gpu #jackModeToggle{padding:4px 8px}
+#gpu #gpuSelectionLayout{flex:1 1 0;min-height:145px;grid-template-rows:minmax(0,1fr);align-items:stretch}
+#gpu #gpuCatalogViewport{display:block;position:relative;min-height:0;min-width:0}
+#gpu #gpuSelectionLayout .cards,#gpu #gpuSelectionLayout.jack-mode .cards{position:absolute;inset:0;min-height:0;max-height:none;align-content:start;grid-auto-rows:minmax(74px,max-content)}
+#gpu #priorityPanel{min-height:0;padding:7px 10px;overflow:hidden}
+#gpu #priorityList{min-height:0;overflow:auto;gap:1px;margin-bottom:4px}
+#gpu #priorityList .row{min-height:21px;padding:0 5px}
+#gpu .jackModeHeading{margin-bottom:3px}#gpu .jackModeInterval{flex:none;padding-top:4px}
+#gpu .jackModeInterval select{padding:2px 6px}
+#gpu .disk,#gpu .storage{margin-top:6px;padding:7px 10px}
+#gpu .disk .template-row{padding-bottom:5px;margin-bottom:5px}
+#gpu .disk .template-row button{padding:4px 7px}
+#gpu #disk,#gpu #volumeDiskGB,#gpu #storageMode,#gpu #networkVolume{padding:3px 6px}
+#gpu #diskRange{display:block;margin:4px 0 1px;height:16px}
+#gpu .disk .cost{gap:4px;white-space:nowrap}
+#gpu #storageRateDetails{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-top:5px;padding-top:5px}
+#gpu #storageRateDetails .row{margin:0;gap:6px;flex:0 0 auto}
+#gpu #storageRateDetails .row .spacer{display:none}
+#gpu #storageSize{font-size:13px}#gpu #storageHint{margin-top:3px}
+#gpu .storage .row+.row{margin-top:4px}#gpu #saved:empty{display:none}
+@media(max-height:575px){main{padding-block:8px}header{margin-bottom:5px}#dashboard .money .panel{padding:7px 10px}#dashboard .split>.panel{padding:8px 10px}#dashboard .detail{gap:3px 8px}#dashboard .buttons button{padding:8px 5px}#gpu #gpuSelectionLayout{min-height:130px}#gpu .disk,#gpu .storage{padding:6px 9px;margin-top:5px}}
+@media(max-width:620px){#gpu #gpuSelectionLayout.jack-mode{grid-template-rows:minmax(100px,1fr) auto;min-height:275px}#gpu #priorityPanel{min-height:150px}}
+#settingsScrollHint{position:fixed;bottom:15px;left:18px;right:18px;height:34px;display:grid;place-items:end center;padding-bottom:2px;pointer-events:none;background:linear-gradient(transparent,var(--bg,#181511));color:var(--muted);font-size:18px;z-index:8}
+
+.settings{scrollbar-width:thin;scrollbar-color:#514638 transparent}.settings::-webkit-scrollbar{width:5px}.settings::-webkit-scrollbar-track{background:transparent}.settings::-webkit-scrollbar-thumb{background:#514638;border-radius:6px}
+.polling-setting{gap:12px;flex-wrap:wrap}.polling-label{display:flex;flex-direction:column;gap:2px}.polling-label small{font-size:9px}.poll-choice{display:flex;gap:4px;align-items:center}.poll-choice button{min-width:35px;padding:6px 8px;border-radius:6px;background:#1b1915;border-color:#40392f;color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}.poll-choice button[aria-pressed="true"]{background:#3a2d20;border-color:#b38b60;color:#e3c49b}.poll-choice button:disabled{opacity:.35}.polling-setting #pollSeconds{display:none}.quota-bars{display:grid;gap:7px;margin-top:10px}.quota-row{display:grid;grid-template-columns:48px minmax(60px,1fr) auto;gap:9px;align-items:center;font-size:10px}.quota-row .quota-name{color:var(--muted)}.quota-track{height:5px;background:#38332b;border-radius:5px;overflow:hidden}.quota-track i{display:block;height:100%;width:0;background:#7d6a4e;border-radius:5px;transition:width .18s ease}.quota-track i.warn{background:#b48b5f}.quota-track i.high{background:#c17e64}.quota-value{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}.quota-empty,.quota-status{font-size:9px;color:var(--muted);line-height:1.4}.quota-status{display:block;margin-top:7px}.auto-stop-label{display:flex;flex-direction:column;gap:2px;cursor:default}.auto-stop-label small{font-size:9px}.panel-head{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:5px}.panel-head h2{margin:0!important}.usage-badge{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:999px;border:1px solid #4a4338;background:#201d18;color:var(--muted);font-size:10px;letter-spacing:.4px;text-transform:none;white-space:nowrap}.usage-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:#8a8171;box-shadow:0 0 0 1px #0004 inset}.usage-badge.healthy{color:#d8c4a3;border-color:#6a5640}.usage-badge.healthy::before{background:#91ba8d}.usage-badge.slowing{color:#e3c49b;border-color:#7b5d3d}.usage-badge.slowing::before{background:#d5ac78}.usage-badge.paused{color:#e3b1a1;border-color:#7b4b42}.usage-badge.paused::before{background:#d39682}.usage-badge.unknown{color:var(--muted)}.usage-badge.unknown::before{background:#8a8171}
+
+#dashboard .money{grid-template-columns:repeat(2,minmax(0,1fr))}#dashboard .money .panel{display:flex;flex-direction:column;justify-content:center}#dashboard .money h2{margin:0 0 5px}#dashboard .money .big{line-height:1.15} .polling-label{flex-direction:row;align-items:baseline;gap:8px;flex-wrap:wrap}.quota-status:empty{display:none}.template-browser{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}.template-browser:not(.has-detail){grid-template-columns:1fr}#templateDetail .row{margin:12px 0;gap:6px}#templateDetail select{max-width:70%;min-width:0}#templateVariantInfo{display:block;overflow-wrap:anywhere;margin:8px 0}#applyTemplate{width:100%;margin-top:8px}@media(max-width:650px){.template-browser{grid-template-columns:1fr}}
+
+/* Beta 2.5.3: consistent grid, compact ranked candidates, and actual API usage. */
+#dashboard .split{grid-template-columns:repeat(2,minmax(0,1fr))}
+#dashboard .money .panel{min-height:76px;justify-content:center}
+#dashboard .money .big{font-size:28px}
+#dashboard .detail{font-size:13px;gap:5px 10px}
+#dashboard .detail>*{min-width:0}
+#dashboard .detail>span{overflow-wrap:normal}
+#dashboard .detail .muted{white-space:nowrap}
+#dashboard .detail .total-value{font-size:20px}
+#dashboard #selectedGpu{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dashboard #dashboardPriorities{grid-column:1/-1;min-width:0;max-width:100%;text-align:left;justify-self:stretch}
+#dashboard .rank-head{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:10px;color:var(--gold);margin-bottom:4px}
+#dashboard .rank-rows{max-height:76px;overflow:auto;display:grid;gap:3px;scrollbar-width:thin}
+#dashboard .rank-row{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:6px;align-items:center;background:#29251f;border-radius:4px;padding:3px 6px;min-height:23px;font-size:12px}
+#dashboard .rank-row b{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:550}
+#dashboard .rank-price{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--gold)}
+#dashboard .rank-number{color:#a98c6b;font-size:11px;font-variant-numeric:tabular-nums}
+#dashboard .buttons button{min-height:40px;padding:11px 5px;font-size:13px}
+#dashboard .pollstats strong{font-size:29px}
+#dashboard #existingStorageBlock{font-size:12px}
+#dashboard #combinedRate{font-size:19px;white-space:nowrap}
+#dashboard .detail.priority-detail{grid-template-columns:max-content minmax(0,1fr)}
+/* Full-span children shift nth-child parity; explicitly assign roles. */
+#dashboard .detail>span:not(.muted):not(.total-label),#dashboard .detail>strong{grid-column:2;justify-self:end;text-align:right}
+#dashboard .detail>span.muted,#dashboard .detail>.total-label{grid-column:1;justify-self:start;text-align:left}
+#dashboard .detail>#storageFees{grid-column:1/-1;justify-self:stretch;text-align:right}
+#dashboard .detail>.total-label{justify-self:stretch}
+#dashboard .detail>.total-value{justify-self:stretch;text-align:right}
+.quota-heading{border-top:1px solid var(--line);padding-top:12px;margin-top:12px;display:flex;justify-content:space-between;align-items:center}
+.quota-heading h2{margin:0}
+.quota-bars{gap:12px}
+.quota-row{grid-template-columns:1fr auto;gap:4px 8px;font-size:12px}
+.quota-row .quota-track{grid-row:2;grid-column:1/-1}
+.quota-row .quota-value{grid-row:1;grid-column:2;justify-self:end}
+.quota-reset{grid-row:3;grid-column:1/-1;text-align:right;color:var(--muted);font-size:10px;line-height:1.2}
+.usage-badge{background:none;border:none;padding:0;font-size:11px;letter-spacing:0}
+.usage-badge.healthy{color:#92b48a}
+@media(max-height:600px){#dashboard .money .panel{min-height:62px;padding:7px 10px}#dashboard .detail{font-size:11px;gap:3px 8px}#dashboard .rank-rows{max-height:50px}#dashboard .rank-row{min-height:22px;padding:2px 5px;font-size:11px}#dashboard .buttons button{min-height:36px;padding:8px 5px}#dashboard #combinedRate{font-size:17px}}
+
+/* Beta 2.5.4: one concise Pod summary, resource usage ring, actual API usage. */
+#dashboard .detail{grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:7px 10px}
+#dashboard #gpuSummary{grid-column:1/-1;min-width:0;display:grid;gap:5px;padding:2px 0 8px;border-bottom:1px solid var(--line);text-align:left}
+#dashboard #selectedGpuGroup{display:flex;justify-content:space-between;gap:8px;width:100%;max-width:none;text-align:left;align-items:baseline}
+#dashboard #selectedGpu{font-size:20px;font-weight:650;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dashboard #selectedGpuMode{font-size:10px;white-space:nowrap}
+#dashboard #gpuMeta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;min-width:0}
+#dashboard #selectedTemplate{grid-column:1/-1;justify-self:stretch;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--fg);font-weight:550;padding:3px 0}
+#dashboard .detail .muted{white-space:normal}
+#dashboard .detail>.total-label:after{display:none}
+#dashboard .detail>.total-value{font-size:17px}
+#dashboard #combinedRate{font-size:21px}
+#dashboard #existingStorageBlock{margin-top:8px}
+#dashboard #runtimeClock{font-size:12px}
+#dashboard #pollPanel.live-usage .ring{background:conic-gradient(#e2ba86 var(--progress),#40372e 0);box-shadow:0 0 25px #be834822}
+#dashboard #pollPanel.live-usage .ring::before{background:none;opacity:var(--stellar-light);box-shadow:0 0 16px #ffe0a6aa,0 0 40px #efad6a88,0 0 70px #da784966}#dashboard #pollPanel.live-usage .ring>div::before{opacity:var(--stellar-light)}
+#dashboard #pollPanel.live-usage .ring>div{background:radial-gradient(#29231b,#181713)}
+#dashboard #pollPanel.live-usage #countdown{font-size:clamp(23px,3.5vw,40px);text-shadow:none;color:var(--fg)}
+#dashboard #pollPanel.checking .ring{background:conic-gradient(from 0deg,#3f382f 0deg,#d5ac78 58deg,#f0d5a0 110deg,#c7915a 150deg,#3f382f 235deg,#3f382f 360deg);box-shadow:0 0 18px #d5ac7840,0 0 36px #9d67313a}
+#dashboard #pollPanel.checking .ring{background:#40372e}#dashboard #pollPanel.checking .ring::before{opacity:1;background:conic-gradient(from 0deg,#40372e 0deg,#d5ac78 58deg,#f0d5a0 110deg,#c7915a 150deg,#40372e 235deg,#40372e 360deg);box-shadow:none;animation:ring-spin 1.35s linear infinite}#dashboard #pollPanel.checking .ring>div::before{opacity:0}
+#dashboard #pollPanel.checking .ring>div{background:radial-gradient(#26231d,#181713);gap:0}
+#dashboard #pollPanel.checking #ringLabel{font-size:18px;letter-spacing:.2px;color:#ead6b4;text-transform:none}
+#dashboard #pollPanel.checking #countdown{display:none}
+#dashboard #pollPanel.checking .polling{align-items:center}
+@keyframes ring-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){#dashboard #pollPanel.checking .ring::before{animation:none}}
+/* Beta 2.5.7: brighter static halo in all dashboard modes, independent of active stellar envelope. */
+#dashboard .split>.panel:first-child{background:radial-gradient(ellipse at 29% 45%,#583426 0%,#432c23 26%,#2c251e 59%,#1b1a17 100%)}
+.quota-value.estimated{color:var(--gold)}
+#dashboard #liveMetrics{flex:1;min-width:0;max-height:100%;overflow:auto;scrollbar-width:thin;scrollbar-color:#5b4b3c transparent}
+#dashboard #liveMetrics #usage{display:grid;gap:15px;max-height:none;overflow:visible;padding:3px 1px}
+#dashboard #liveMetrics .usage{grid-template-columns:minmax(0,1fr) auto;gap:5px;margin:0;font-size:12px}
+#dashboard #liveMetrics .usage>span:last-child{grid-column:2;grid-row:1;text-align:right;color:var(--fg);font-variant-numeric:tabular-nums}
+#dashboard #liveMetrics .bar{grid-column:1/-1;grid-row:2;height:7px;background:#40362b}
+#dashboard #liveMetrics .bar i{border-radius:5px;background:linear-gradient(#e4c397,#ad8053)}
+#dashboard.pod-running #stop:not(:disabled){background:linear-gradient(#d6b17f,#af8859);color:#24190f;border-color:#bda178}
+#dashboard.pod-running #start:disabled{background:#292925;border-color:#434039;color:#a39886;opacity:.55}
+#dashboard .buttons button{min-height:44px}
+.quota-bars{gap:13px}.quota-row{gap:5px 8px}.quota-track{height:5px}
+.auto-stop-label{cursor:inherit;user-select:none}.settings .panel>.row>span{cursor:default;user-select:none}
+@media(max-height:600px){#dashboard .detail{gap:4px 8px;font-size:11px}#dashboard #selectedGpu{font-size:17px}#dashboard #combinedRate{font-size:18px}#dashboard .buttons button{min-height:39px}#dashboard #liveMetrics #usage{gap:10px}}
+@media(max-width:740px){#dashboard #pollPanel .panel-head{gap:4px}#dashboard #dashboardQuotaBadge{font-size:10px}#dashboard #liveMetrics .usage{font-size:11px}#dashboard .polling{gap:10px}#dashboard #selectedGpuMode{font-size:9px}}
+
+/* Beta 2.5.7: transient forecast overlay and responsive GPU selection. */
+.quota-track{position:relative}.quota-track .quota-forecast{position:absolute;top:0;height:100%;width:0;left:0;border-radius:2px;background:#c5a174;opacity:.48;transition:width .22s ease,left .18s ease;pointer-events:none}.quota-track .quota-forecast.high{background:#d39682}.quota-track .quota-forecast.warn{background:#d5ac78}.quota-preview-key{display:flex;align-items:center;justify-content:flex-end;gap:6px;color:var(--muted);font-size:10px;margin-top:7px}.quota-preview-key::before{content:'';width:9px;height:5px;border-radius:2px;background:#c5a174;opacity:.48}.quota-preview-key[hidden]{display:none}.menu-display-row,.menu-display-row>span{cursor:default;user-select:none}.menu-display-options label,.menu-display-options input{cursor:pointer;user-select:none}.menu-display-options label:has(input:disabled),.menu-display-options input:disabled{cursor:default}
+#gpu.selection-saving .gpu:disabled,#gpu.selection-saving .gpu-favorite:disabled{opacity:1;cursor:default}
+@media(prefers-reduced-motion:reduce){.quota-track .quota-forecast,.quota-track i{transition:none}}
+/* 2.5.9: one fixed square for every mode, same left anchor; halo independent. */
+#dashboard #pollPanel .polling{position:relative;flex:1 1 0;min-height:0;align-items:center;justify-content:flex-start}
+#dashboard #pollPanel .ring{--ring-size:clamp(92.88px,min(22.68vw,32.4vh),220.32px);flex:0 0 var(--ring-size);width:var(--ring-size);height:var(--ring-size);min-width:0;max-width:none;aspect-ratio:1}
+@media(max-width:740px){#dashboard #pollPanel .ring{--ring-size:clamp(96px,min(20vw,32.4vh),175px)}}
+#dashboard #pollPanel .pollstats,#dashboard #pollPanel #liveMetrics{flex:1 1 0;min-width:0}
+/* Preserve identical reserved space for the check-count line during Running. */
+#dashboard #checks,#dashboard #checks:empty{display:block;height:14px;min-height:14px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dashboard #notice,#dashboard #notice:empty{display:block;height:28px;min-height:28px;max-height:28px;flex:none;overflow:auto}
+#dashboard #podCostNote[hidden]{display:block!important;visibility:hidden}
+#dashboard #liveMetrics #usage.multi{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}
+#dashboard #liveMetrics #usage.dense{gap:3px 8px}
+#dashboard #liveMetrics .dense .usage{font-size:10px;line-height:12px;gap:1px}
+#dashboard #liveMetrics .dense .bar{height:3px}
+#dashboard #liveMetrics .multi .usage:nth-last-child(-n+2){position:sticky;bottom:0;background:var(--panel)}
+#cards .locked-note{grid-column:1/-1;align-self:center;text-align:center;white-space:pre-line;color:var(--muted)}
+#modal.resume-help #modalText{line-height:1.9;border-block:1px solid var(--line);padding:12px 0}#modal.resume-help button{flex:1}.start-example{display:inline-block;background:#6542b7;color:white;border-radius:5px;padding:1px 6px}
+#welcome .welcome-group{margin:8px auto 12px}#welcome .welcome-group p{margin:3px 0 7px}#welcome .welcome-group h2{margin:0}#welcome .welcome-group+.welcome-group{border-top:1px solid var(--line);padding-top:12px}
+#dashboard #pollPanel.live-usage .polling{overflow:visible}
+
+#toast{bottom:auto;left:auto;right:16px;top:12px;max-width:310px;pointer-events:none;box-shadow:0 6px 24px #0007}
+#pollTip{position:fixed;z-index:9;background:#2d2923;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:11px;pointer-events:none}
+</style></head><body><main><header><svg class="logo" viewBox="0 0 224 42" role="img" aria-label="JackPod"><g fill="none" stroke="#eee5d6" stroke-width="5.6" stroke-linecap="square" stroke-linejoin="round"><path d="M5 28v5h19q4 0 4-5V7 M37 16h19q4 0 4 4v13H41q-4 0-4-4v-3q0-4 4-4h19 M91 16H74q-5 0-5 5v7q0 5 5 5h17 M100 7v26 M101 25l21-9 M110 23l13 10"/></g><g fill="none" stroke="#d7ad79" stroke-width="5.6" stroke-linecap="square" stroke-linejoin="round"><path d="M133 33V7h19q5 0 5 5v5q0 5-5 5h-19"/><rect x="166" y="16" width="22" height="17" rx="4"/><path d="M219 7v26h-17q-5 0-5-5v-7q0-5 5-5h17"/></g></svg><span id="wordmark" style="display:none">JackPod</span><span id="demoTag" class="demo-tag" hidden>DEMO MODE · NO CHARGES</span><nav class="nav" id="navigation"><button data-page="dashboard" class="active">Dashboard</button><button data-page="gpu">GPU</button><button data-page="history" id="browserHistory">History</button><button data-page="settings" aria-label="Settings">⚙ Settings</button></nav></header>
+<section class="page" id="dashboard" hidden><div class="money"><div class="panel"><h2>BALANCE</h2><strong class="big gold" id="balance">—</strong></div><div class="panel"><h2 id="sessionHeading" title="Simulated session cost for the web demo.">SESSION COST</h2><strong class="big gold" id="podCost">—</strong><small class="money-note" id="podCostNote">Reported by Runpod</small></div></div><div class="split"><div class="panel" id="pollPanel"><div class="panel-head"><h2 id="pollPanelTitle">LIVE POLLING</h2><span id="dashboardQuotaBadge" class="usage-badge unknown" title="Runpod API usage state">API Usage · Unknown</span></div><div class="polling"><div class="ring" id="ring"><div><small id="ringLabel">Next check</small><strong id="countdown">—</strong></div></div><div class="pollstats" id="pollStats"><div><small id="pollIntervalLabel">Polling interval</small><strong id="pollInterval">2.0s</strong></div><div><small>Actual interval</small><strong id="actual">—</strong></div></div><div id="liveMetrics" hidden><div id="usage" title="Runpod-reported utilization. N/A means telemetry unavailable. VRAM is memory utilization, not allocated GB."></div></div></div><div class="foot" id="checks"></div></div><div class="panel"><h2>POD STATUS</h2><div class="status"><i class="dot" id="dot"></i><span id="state">Connecting</span><span class="spacer"></span><span id="runtimeClock" hidden title="Runpod-reported uptime"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 11V7.5M8 2h4M10 2v2M15 5l1-1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span id="uptime">—</span></span></div><small id="stateDetail">Loading demo…</small><div class="detail"><div id="gpuSummary"><div id="selectedGpuGroup"><b id="selectedGpu">—</b><small id="gpuQuantity" hidden></small><small id="selectedGpuMode" hidden>JackPod Mode</small></div><div id="gpuMeta"><span id="selectedCloud" class="cloud">—</span><span class="gold" id="rate" title="GPU rate">—</span></div></div><span class="muted">Container disk</span><span id="selectedDisk">—</span><span id="selectedTemplate">—</span><span class="muted">Persistent storage</span><span id="selectedStorage">—</span><span id="totalLabel" class="total-label" title="Estimated Pod charges, excluding existing Network Volume and other account costs">Est. Pod</span><strong id="totalRate" class="gold total-value">—</strong><small id="storageFees" style="grid-column:1/-1;text-align:right" hidden></small></div><div id="existingStorageBlock" hidden><div class="row"><span class="muted">Existing storage</span><span class="spacer"></span><b id="existingStorageRate" class="gold">—</b><button id="storageInfoButton" type="button" class="storage-info" aria-label="Existing storage details" aria-describedby="storageInfoTooltip" aria-expanded="false">ⓘ</button></div><div class="row" id="combinedRow"><span>Est. total</span><span class="spacer"></span><strong id="combinedRate" class="gold">—</strong></div></div></div></div><div class="buttons"><button class="start" id="start">▶ Start</button><button class="stop" id="stop">■ Stop</button><button class="terminate" id="terminate">⏻ Terminate</button></div><div class="foot" id="notice"></div><button id="adopt" hidden class="link">Link recorded Pod</button><button id="review" hidden class="link">Acknowledge reviewed deployment</button></section>
+<section class="page" id="gpu" hidden><div class="pagehead"><button data-page="dashboard">‹</button><h1>GPU Selection</h1><span class="spacer"></span><input id="gpuSearch" type="search" placeholder="Search GPUs" aria-label="Search GPUs" style="width:155px;max-width:32%"><small id="catalogTime" role="status"></small></div><div class="clouds"><button data-cloud="COMMUNITY" class="community">Community Cloud</button><button data-cloud="SECURE" class="secure">Secure Cloud</button></div><div class="toolbar"><label>VRAM</label><select id="vram"><option value="all">All VRAM</option></select><label><input id="stock" type="checkbox"> Available only</label><label><input id="favoritesOnly" type="checkbox"> Favorites only</label><span class="spacer"></span><select id="sort"><option value="low">Lowest price</option><option value="high">Highest price</option><option value="vram">Highest VRAM</option><option value="name">GPU name</option></select></div><div class="gpu-options"><label>GPUs per Pod</label><select id="gpuCount"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select><label><input id="multiSelect" type="checkbox"> Multi-select</label><label id="priorityLabel" for="strategy">Strategy</label><select id="strategy"><option value="first">First available</option><option value="cheap">Lowest available price</option></select><span class="spacer"></span><small id="selectionCount"></small><label id="jackModeToggle"><input id="priorityEnabled" type="checkbox"> JackPod Mode</label></div><div id="gpuSelectionLayout"><div id="gpuCatalogViewport"><div class="cards" id="cards"><small></small></div></div><div id="priorityPanel" class="panel" hidden><div class="jackModeHeading"><h2>JackPod Mode</h2><small id="priorityNote">Higher-priority GPUs are always searched.</small></div><div id="priorityList" role="listbox" aria-label="Ranked GPU candidates" tabindex="-1"></div><div class="row jackModeInterval"><small title="Priority search expands to the next ranked GPU after this interval; this is not the API polling interval.">Expand every</small><span class="spacer"></span><select id="priorityMinutes"><option value="1">1 min</option><option value="3">3 min</option><option value="5">5 min</option><option value="10">10 min</option><option value="15">15 min</option><option value="30">30 min</option></select></div></div></div><div class="panel disk"><div class="row template-row"><h2 style="margin:0">TEMPLATE</h2><span class="spacer"></span><button id="templateButton" data-page="templates">ComfyUI 0.45.0 ›</button></div><div class="row"><h2 style="margin:0">CONTAINER DISK</h2><span class="spacer"></span><span class="cost muted">Est. <b class="gold" id="diskRate">—</b></span><input type="number" title="5–4000 GB" id="disk" min="5" max="4000" step="1" style="width:70px"> GB</div><input type="range" id="diskRange" min="5" max="4000" step="1"></div><div class="panel storage"><div class="row"><h2 style="margin:0">PERSISTENT STORAGE</h2><span class="spacer"></span><select id="storageMode"><option value="none">None</option><option value="template">Template default</option><option value="local">Volume Disk</option><option value="network">Network Volume</option><option value="global">Global Volume</option></select></div><div class="row" id="volumeDiskRow" hidden><span>Volume Disk</span><span class="spacer"></span><input title="10–4000 GB" id="volumeDiskGB" type="number" min="10" max="4000" style="width:85px"> GB</div><input hidden type="range" aria-label="Pod Volume Disk (GB)" id="volumeDiskRange" min="10" max="4000" step="1"><div id="networkVolumeRow" hidden><div class="row"><select id="networkVolume" aria-label="Select existing Network Volume" style="max-width:75%"><option value="">Select existing volume…</option></select><button id="reloadVolumes" aria-label="Refresh volumes">↻</button></div><div class="row" style="margin-top:6px"><small id="volumeHint"></small><span class="spacer"></span><button id="createVolume" style="white-space:nowrap;padding:4px 8px">Create Volume ↗</button></div></div><div id="storageRateDetails" hidden><div class="row"><span id="storageSizeLabel" class="muted">Volume Disk</span><span class="spacer"></span><strong id="storageSize">—</strong></div><div class="row"><span id="storageRunningLabel" class="muted">Running</span><span class="spacer"></span><b id="storageRunning" class="gold">—</b></div><div class="row" id="storageStoppedRow"><span class="muted">Stopped</span><span class="spacer"></span><b id="storageStopped" class="gold">—</b></div></div><small id="storageHint">No persistent storage.</small></div><div class="foot" id="saved" role="status"></div></section>
+<section class="page" id="history" hidden><div class="pagehead"><button data-page="dashboard">‹</button><h1>History</h1><span class="spacer"></span><button id="copyHistory" title="Copy privacy-filtered history" disabled>Copy</button><button id="exportHistory" title="Export privacy-filtered history as TXT" disabled>Export TXT</button></div><div class="money"><div class="panel"><h2>LAST POD · REPORTED</h2><strong class="big gold" id="session">—</strong></div><div class="panel"><h2>DEPLOYMENTS · LOCAL LOG</h2><strong class="big" id="deployCount">—</strong></div></div><div class="panel historylog" id="log">No local events yet.</div></section>
+<section class="page settings" id="settings" hidden><div class="pagehead"><button data-page="dashboard">‹</button><h1>Settings</h1><span class="spacer"></span></div><h2>JACKPOD</h2><div class="panel" id="releasePricing"><div class="row"><b>Beta 2.9.3 · Unlocked</b><span class="spacer"></span><b class="gold">Coming soon</b></div><small class="money-note">Unlimited free Demo. Planned one-time purchase (App Store release).<br>No subscription. No auto-charge. · Runpod usage billed separately.</small></div><h2>ACCOUNT</h2><div class="panel demo-account" id="demoAccount">Simulated account</div><div class="row" style="margin:10px 0"><button class="demo-action" disabled>Exit Demo Mode</button></div><h2>LIVE POLLING</h2><div class="panel"><div class="row polling-setting"><span class="polling-label">Polling interval <small>Auto-slows near API limits.</small></span><span class="spacer"></span><div class="poll-choice" id="pollChoices" role="group" aria-label="Polling interval"><button type="button" data-poll="1" aria-pressed="false">1s</button><button type="button" data-poll="2" aria-pressed="true">2s</button><button type="button" data-poll="3" aria-pressed="false">3s</button><button type="button" data-poll="5" aria-pressed="false">5s</button><button type="button" data-poll="10" aria-pressed="false">10s</button></div><select id="pollSeconds" aria-hidden="true" tabindex="-1"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="5">5</option><option value="10">10</option></select></div><div class="quota-heading"><h2>API USAGE</h2><span id="settingsQuotaBadge" class="usage-badge unknown">Unknown</span></div><div id="quotaBars" class="quota-bars" aria-label="Runpod API usage"><div class="quota-empty">Waiting for Runpod API usage data</div></div><div id="quotaPreviewKey" class="quota-preview-key" aria-label="Estimated additional usage until reset, one request per poll; excludes other calls" hidden>Estimated</div><small id="quotaStatus" class="quota-status" role="status"></small></div><h2>GENERAL</h2><div class="panel"><div class="row"><span id="label-keepRunning" title="On: red close button hides the window; JackPod stays in the menu bar. Off: closing requests Quit.">Keep running when window is closed</span><input id="keepRunning" aria-labelledby="label-keepRunning" type="checkbox"></div><div class="menu-display-row"><span>Menu Bar Display</span><div class="menu-display-options"><label><input type="checkbox" data-display="balance" disabled> Account balance</label><label><input type="checkbox" data-display="runtime" disabled> Runtime</label></div></div><div class="row"><span id="label-launchAtLogin">Launch at Login <small id="loginStatus" role="status"></small></span><input type="checkbox" id="launchAtLogin" aria-labelledby="label-launchAtLogin" disabled></div></div><h2>COST PROTECTION</h2><div class="panel cost-control"><div class="row"><span class="auto-stop-label">Auto Stop <small>JackPod-created Pods only · JackPod must remain open and connected. Container data may be lost; storage fees may continue.</small></span><div class="alert-choice"><select id="autoStopHours" aria-label="Maximum runtime"><option value="1">1 hour</option><option value="2">2 hours</option><option value="4">4 hours</option><option value="6">6 hours</option><option value="8">8 hours</option><option value="12">12 hours</option><option value="16">16 hours</option><option value="20">20 hours</option><option value="24">24 hours</option></select><input id="autoStop" type="checkbox" aria-label="Enable autoStopHours"></div></div><div class="row"><span id="label-lowBalanceAlert">Low balance alert</span><div class="alert-choice"><select id="lowBalanceAlert" aria-labelledby="label-lowBalanceAlert"><option value="1">$1</option><option value="2">$2</option><option value="5">$5</option><option value="10">$10</option><option value="20">$20</option></select><input id="lowBalanceEnabled" type="checkbox" aria-label="Enable lowBalanceAlert"></div></div><div class="row"><span id="label-idleGpuAlert">Idle GPU alert</span><div class="alert-choice"><select id="idleGpuAlert" aria-labelledby="label-idleGpuAlert"><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">60 minutes</option><option value="90">90 minutes</option><option value="120">120 minutes</option><option value="150">150 minutes</option></select><input id="idleGpuEnabled" type="checkbox" aria-label="Enable idleGpuAlert"></div></div><small>Sleep can delay Auto Stop. JackPod must be running with verified remote uptime. Not a server-side guarantee.</small></div><h2>NOTIFICATIONS</h2><div class="panel"><div class="row"><span id="label-notification">System notifications</span><button id="notificationSettings" title="Manage JackPod notification permission">Please Allow Notifications</button><input type="checkbox" id="notification" aria-labelledby="label-notification"></div><div class="row" id="alertSoundRow"><span id="label-sound">Alert sound</span><div class="sound-controls"><select id="soundName" aria-label="Alert sound choice"><option>Glass</option><option>Ping</option><option>Pop</option><option>Purr</option><option>Hero</option><option>Submarine</option><option>Tink</option><option>Funk</option><option>Bottle</option><option>Blow</option><option>Basso</option><option>Frog</option><option>Morse</option><option>Sosumi</option></select><button id="soundPreview" title="Listen to selected sound">▶</button><div id="soundVolumeControl"><input id="soundVolume" type="range" min="0" max="100" step="1" aria-label="Alert volume" title="Alert volume"><small id="soundVolumeText">100%</small></div><input type="checkbox" id="sound" aria-labelledby="label-sound"></div></div><div class="row"><span id="label-reminder">Runtime reminder</span><div class="alert-choice"><select id="reminder" aria-labelledby="label-reminder"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">60 minutes</option><option value="120">120 minutes</option></select><input id="reminderEnabled" type="checkbox" aria-label="Enable reminder"></div></div></div></section><section class="page" id="templates" hidden><div class="pagehead"><button data-page="gpu">‹</button><h1>Template Selection</h1></div><div class="toolbar"><select id="templateSource"><option value="official">Official</option><option value="verified">Verified community</option><option value="community">Community</option><option value="mine">My Templates</option></select><input id="templateSearch" placeholder="Search templates"><button id="templateRefresh">Search</button></div><p class="auth-note">GPU Pod templates · Recently updated first. Configure any required secrets on Runpod before deploying. Persistent storage is optional; choose it in GPU settings.</p><div class="template-browser"><div><div id="templateList" class="template-list"></div><button id="moreTemplates" hidden>Load more</button></div><div id="templateDetail" class="panel" hidden><h2 id="templateDetailName">TEMPLATE</h2><div class="row"><label for="templateVersion">Version</label><select id="templateVersion"></select></div><div class="row"><label for="templateVariant">Variant</label><select id="templateVariant"></select></div><small id="templateVariantInfo"></small><button class="start" id="applyTemplate" disabled>Select Template</button></div></div><button id="defaultTemplate">Built-in ComfyUI 0.45.0 preset</button></section><dialog id="modal"><h2 id="modalTitle"></h2><p id="modalText"></p><div class="row" style="justify-content:flex-end"><button id="cancel">Cancel</button><button id="accept" class="start">Confirm</button></div></dialog><div id="toast" role="status"></div></main><div id="priorityCudaTooltip" role="tooltip" hidden><b>CUDA Not Compatible</b>This GPU is incompatible with the selected template.</div><div id="storageInfoTooltip" role="tooltip" hidden></div><div id="pollTip" role="tooltip" hidden></div><div id="settingsScrollHint" aria-hidden="true" hidden>⌄</div><script>function renderLiveUsage(p,running){
+ const panel=$('pollPanel');panel.classList.toggle('live-usage',running);txt('pollPanelTitle',running?'LIVE USAGE':'LIVE POLLING');$('pollStats').hidden=running;$('liveMetrics').hidden=!running;
+ const host=$('usage');if(!running){if(host.children.length)host.replaceChildren();return;}
+ const metrics=Array.isArray(p.gpuMetrics)?p.gpuMetrics:[],count=Number.isInteger(p.gpuCount)&&p.gpuCount>0?Math.min(8,p.gpuCount):Math.max(1,metrics.length);
+ const valid=v=>Number.isFinite(v)&&v>=0&&v<=100;const values=Array.from({length:count},(_,i)=>metrics[i]?.util);
+ const average=values.every(valid)?values.reduce((a,b)=>a+b,0)/count:null;
+ txt('ringLabel',count>1?'GPU avg.':'GPU Usage');txt('countdown',average===null?'N/A':Math.round(average)+'%');$('ring').style.setProperty('--progress',average===null?'0deg':(average*3.6)+'deg');$('ring').title=count>1?'Mean GPU utilization (all GPUs required)':'GPU utilization reported by Runpod';
+ const stats=count===1?[['VRAM',metrics[0]?.memoryUtil]]:Array.from({length:count},(_,i)=>[['GPU '+(i+1),metrics[i]?.util],['VRAM '+(i+1),metrics[i]?.memoryUtil]]).flat();
+ host.classList.toggle('multi',count>=3);
+ host.classList.toggle('dense',count>=5);
+ const items=[...stats,['CPU',p.cpuUtil],['RAM',p.ramUtil]];
+ const sig=JSON.stringify(items.map(([label])=>label));if(host.dataset.layout!==sig||host.children.length!==items.length){host.dataset.layout=sig;host.replaceChildren();for(const [label] of items){const row=document.createElement('div');row.className='usage';const a=document.createElement('span');a.textContent=label;const bar=document.createElement('div');bar.className='bar';bar.append(document.createElement('i'));row.append(a,bar,document.createElement('span'));host.append(row)}}
+ items.forEach(([,value],i)=>{const row=host.children[i],fill=row.querySelector('i'),v=row.lastElementChild;const width=valid(value)?value+'%':'0%';if(fill.style.width!==width)fill.style.width=width;const label=valid(value)?Math.round(value)+'%':'N/A';if(v.textContent!==label)v.textContent=label});
+}
+const STELLAR={ignite:600,afterglow:2400,breath:4000,extinguish:1500,min:.56,max:.925,steady:.76};
+const stellarMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+let stellarActive=false,stellarSince=performance.now(),stellarFrom=0,stellarLight=0,stellarFrame=null;
+const stellarEase=t=>(1-Math.cos(Math.PI*Math.max(0,Math.min(1,t))))/2;
+const stellarMix=(a,b,t)=>a+(b-a)*stellarEase(t);
+function stellarEnvelope(active,elapsed,from,reduced=false){
+  elapsed=Math.max(0,elapsed);
+  if(reduced)return active?STELLAR.steady:0;
+  if(!active)return stellarMix(from,0,elapsed/STELLAR.extinguish);
+  if(elapsed<STELLAR.ignite)return stellarMix(from,STELLAR.max,elapsed/STELLAR.ignite);
+  elapsed-=STELLAR.ignite;
+  if(elapsed<STELLAR.afterglow)return stellarMix(STELLAR.max,STELLAR.min,elapsed/STELLAR.afterglow);
+  elapsed-=STELLAR.afterglow;
+  return STELLAR.min+(STELLAR.max-STELLAR.min)*(1-Math.cos(2*Math.PI*elapsed/STELLAR.breath))/2;
+}
+function stellarAt(now){return stellarEnvelope(stellarActive,now-stellarSince,stellarFrom,stellarMotion.matches)}
+function paintStellar(v){stellarLight=v;$('pollPanel').style.setProperty('--stellar-light',v.toFixed(5))}
+function stellarVisible(){return !document.hidden&&!$('dashboard').hidden}
+function requestStellarFrame(){
+  if(stellarFrame!==null||!stellarVisible()||stellarMotion.matches)return;
+  if(stellarActive||stellarLight>0)stellarFrame=requestAnimationFrame(updateStellar);
+}
+function updateStellar(now){stellarFrame=null;if(!stellarVisible())return;paintStellar(stellarAt(now));requestStellarFrame()}
+function syncStellar(active){
+  const now=performance.now();
+  if(active!==stellarActive){stellarFrom=stellarAt(now);stellarSince=now;stellarActive=active;}
+  $('pollPanel').classList.toggle('stellar',active);
+  if(!stellarVisible()){if(stellarFrame!==null)cancelAnimationFrame(stellarFrame);stellarFrame=null;return;}
+  paintStellar(stellarAt(now));requestStellarFrame();
+}
+function stellarVisibilityChanged(){syncStellar(stellarActive)}
+document.addEventListener('visibilitychange',stellarVisibilityChanged);
+if(stellarMotion.addEventListener)stellarMotion.addEventListener('change',stellarVisibilityChanged);
+else if(stellarMotion.addListener)stellarMotion.addListener(stellarVisibilityChanged);
+</script><script>'use strict';
+const $ = id => document.getElementById(id);
+const all = selector => [...document.querySelectorAll(selector)];
+const txt = (id, value) => { $(id).textContent = value; };
+const el = (tag, cls, value) => Object.assign(document.createElement(tag), {className: cls, textContent: value ?? ''});
+const money = value => '$' + value.toFixed(2);
+const hourly = value => '$' + value.toFixed(3) + '/h';
+const catalog = [
+  ['RTX A2000',6,.12], ['RTX A4000',16,.17], ['RTX A5000',24,.16],
+  ['RTX 3090',24,.22], ['RTX A6000',48,.33], ['RTX 4090',24,.34],
+  ['RTX 5090',32,.69], ['A100 80GB PCIe',80,1.19], ['H100 80GB HBM3',80,2.49]
+].map(([name,vram,base],i) => ({name,vram,base,stock:i%2?'HIGH':'LOW'}));
+const favorites = new Set();
+const events = [];
+let selected = [catalog[5]], cloud = 'COMMUNITY', status = 'STANDBY', allocated;
+let template = 'ComfyUI 0.45.0', templateDisk = 0, poll = 2, acknowledged = false;
+let deployments = 0, elapsed = 0, since = 0, reminded = 0, cost = 0, lastCost = null;
+let toastTimer, deploymentTimer, activePage, previewButton;
+const count = () => Number($('gpuCount').value);
+const price = gpu => Math.round(gpu.base * (cloud === 'SECURE' ? 1500 : 1000)) / 1000 * count();
+const diskFee = () => Number($('disk').value) * .1 / 720;
+const mode = () => $('storageMode').value;
+const localGB = () => mode()==='template' ? templateDisk : mode()==='local' ? Number($('volumeDiskGB').value) : 0;
+const existing = (1000*.07+200*.05)/720; // One independent, synthetic 1200 GB standard volume.
+const locked = () => ['RUNNING','STOPPED','MONITORING'].includes(status);
+const running = () => status==='RUNNING';
+const runtime = () => elapsed + (running() ? (performance.now()-since)/1000*60 : 0);
+const sortedRates = () => (allocated ? [allocated] : selected).map(price).sort((a,b)=>a-b);
+function estimate(extra) {
+  if(status==='STOPPED') return hourly(localGB()*.2/720+extra);
+  const rates = sortedRates().map(v=>v+diskFee()+localGB()*.1/720+extra);
+  if(!rates.length) return '—';
+  return rates.length===1 ? hourly(rates[0]) : hourly(rates[0]).replace('/h','')+'–'+hourly(rates.at(-1));
+}
+function toast(message, force=false) {
+  clearTimeout(toastTimer);
+  $('toast').classList.remove('show');
+  if(!force && !$('notification').checked) return;
+  txt('toast',message);
+  $('toast').classList.add('show');
+  toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2700);
+}
+function log(message) {
+  events.unshift(message);
+  txt('log',events.join('\n'));
+  txt('deployCount',deployments);
+}
+function confirmAction(title,description,action) {
+  txt('modalTitle',title); txt('modalText',description);
+  $('accept').onclick=()=>{ $('modal').close(); action(); };
+  $('modal').showModal();
+}
+$('cancel').onclick=()=>$('modal').close();
+function scrollHint() {
+  const page=$('settings');
+  $('settingsScrollHint').hidden=page.hidden || page.scrollHeight-page.clientHeight-page.scrollTop<4;
+}
+function openPage(name) {
+  activePage=name;
+  all('section.page').forEach(node=>node.hidden=node.id!==name);
+  $(name).scrollTop=0;
+  all('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
+  hidePreview(); scrollHint(); syncStellar(running());
+}
+all('[data-page]').forEach(b=>b.onclick=()=>openPage(b.dataset.page));
+$('settings').onscroll=()=>{hidePreview();scrollHint();};
+window.onresize=()=>{hidePreview();scrollHint();};
+function cards() {
+  const query=$('gpuSearch').value.toLowerCase();
+  const rows=catalog.filter(g=>g.name.toLowerCase().includes(query) &&
+    ($('vram').value==='all'||g.vram===Number($('vram').value)) &&
+    (!$('favoritesOnly').checked||favorites.has(g.name)));
+  const sort=$('sort').value;
+  rows.sort((a,b)=>sort==='name'?a.name.localeCompare(b.name):sort==='vram'?b.vram-a.vram:sort==='high'?price(b)-price(a):price(a)-price(b));
+  $('cards').replaceChildren();
+  if(locked()){txt('cards','🔒 GPU selection is locked.');return;}
+  for(const g of rows){
+    const card=el('div','gpu-card'), b=el('button','gpu'), star=el('button','gpu-favorite');
+    const heading=el('div','gpu-title'), row=el('div','row');
+    heading.append(el('b','',g.name),el('small','',g.vram+' GB'));
+    row.append(el('small','gpu-stock avail',g.stock),el('span','price','$'+Number(price(g).toFixed(3)).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:3})+'/h'));
+    b.append(heading,row,el('small','compat-label compat-good','CUDA compatible'));
+    b.classList.toggle('selected',selected.includes(g)); b.setAttribute('aria-pressed',selected.includes(g));
+    b.onclick=()=>{
+      const next=selected.includes(g)?selected.filter(v=>v!==g):$('multiSelect').checked||$('priorityEnabled').checked?[...selected,g]:[g];
+      if($('priorityEnabled').checked&&next.length>5){toast('Priority supports up to five models.',true);return;}
+      selected=next; render();
+    };
+    star.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-linejoin="round" d="M12 2.5l2.9 6 6.6 1-4.8 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg>';
+    star.setAttribute('aria-label','Favorite '+g.name); star.setAttribute('aria-pressed',favorites.has(g.name));
+    star.onclick=()=>{if(favorites.has(g.name))favorites.delete(g.name);else favorites.add(g.name);cards();};
+    card.append(b,star); $('cards').append(card);
+  }
+  if(!rows.length)txt('cards','No matching GPUs');
+}
+function storage() {
+  const network=mode()==='network', global=mode()==='global', local=mode()==='local';
+  const size=localGB(), rate=size*.1/720;
+  $('volumeDiskRange').hidden=$('volumeDiskRow').hidden=!local;
+  $('networkVolumeRow').hidden=!(global||network);
+  $('storageRateDetails').hidden=!(size||network);
+  txt('storageSizeLabel',network?'Network Volume':'Volume Disk');
+  txt('storageSize',(network?1200:size)+' GB'); txt('storageRunning',hourly(network?existing:rate));
+  txt('storageStopped',hourly(network?existing:rate*2));
+  const label=global?'Global Volume · Sample archive':network?'Sample library · 1200 GB':size?size+' GB · '+(local?'Volume Disk':'Template'):'None';
+  txt('selectedStorage',label+(size?' · '+hourly(status==='STOPPED'?2*rate:rate):''));
+  const note=global?'Global Volume billed separately. Cost unavailable.':network?'Existing Network Volume · billed separately, even after Terminate.':size?'Storage after Stop: '+hourly(rate*2):'No persistent storage.';
+  txt('storageHint',note); txt('storageFees',note); $('storageFees').hidden=mode()==='none';
+  txt('diskRate',hourly(diskFee()));
+  txt('selectedDisk',$('disk').value+' GB · '+hourly(status==='STOPPED'?0:diskFee()));
+  txt('totalRate',estimate(0)); txt('existingStorageRate',global?hourly(existing)+' +':hourly(existing));
+  txt('combinedRate',global?'—':estimate(existing)); $('existingStorageBlock').hidden=false;
+}
+function render() {
+  all('[data-poll]').forEach(b=>b.disabled=status==='MONITORING');
+  const priority=$('priorityEnabled').checked, multi=$('multiSelect').checked;
+  const names=allocated?[allocated.name]:selected.map(g=>g.name);
+  txt('selectedGpu',names.length>2?names.length+' GPU candidate models':(names.join(' or ')||'No GPU selected')+(allocated&&count()>1?' × '+count():''));
+  $('gpuQuantity').hidden=!!allocated||!selected.length;txt('gpuQuantity',count()+(count()>1?' GPUs':' GPU')+' per Pod');
+  $('selectedGpuMode').hidden=!priority||!!allocated;
+  txt('selectedCloud',cloud==='SECURE'?'Secure Cloud':'Community Cloud');$('selectedCloud').classList.toggle('secure',cloud==='SECURE');
+  const rates=sortedRates();
+  txt('rate',status==='STOPPED'?'$0.00/h':rates.length?[rates[0],...(rates.at(-1)!==rates[0]?[rates.at(-1)]:[])].map(v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:3})).join('–')+'/h':'—');
+  txt('templateButton',template+' ›');txt('selectedTemplate',template);
+  txt('state',status); $('stateDetail').hidden=running()||status==='STANDBY';
+  txt('stateDetail',status==='STOPPED'?'Storage charges may apply':'Waiting for availability');
+  $('dot').className='dot '+(running()?'running':status==='MONITORING'?'monitor':'');
+  $('dashboard').classList.toggle('pod-running',running());$('runtimeClock').hidden=!running();
+  renderLiveUsage({gpuCount:count(),gpuMetrics:Array.from({length:count()},(_,i)=>({util:73-i,memoryUtil:54+i})),cpuUtil:24,ramUtil:38},running());
+  syncStellar(running());
+  $('pollPanel').classList.toggle('checking',status==='MONITORING');
+  if(!running()){txt('ringLabel','Next check');txt('countdown',status==='MONITORING'?poll.toFixed(1):'—');$('ring').style.setProperty('--progress','0deg');}
+  txt('pollInterval',poll.toFixed(1)+'s');txt('actual',status==='MONITORING'?poll.toFixed(1)+'s':'—');
+  $('start').disabled=!selected.length||running()||status==='MONITORING';txt('start',status==='STOPPED'?'▶ Resume':'▶ Start');
+  $('stop').disabled=!running()&&status!=='MONITORING';$('terminate').disabled=!allocated;
+  all('#gpu input,#gpu select,#gpu button:not([data-page="dashboard"]),#templates button:not([data-page]),#templates select,#templates input').forEach(node=>node.disabled=locked());
+  $('gpu').classList.toggle('config-dimmed',locked());
+  $('createVolume').disabled=true;
+  $('priorityPanel').hidden=!priority;$('gpuSelectionLayout').classList.toggle('jack-mode',priority);
+  $('strategy').hidden=$('priorityLabel').hidden=!multi;
+  txt('selectionCount',multi||priority?selected.length+' models selected':'');
+  $('priorityList').replaceChildren(...selected.map((g,i)=>el('div','priority-row',(i+1)+'   '+g.name)));
+  all('[data-cloud]').forEach(b=>b.classList.toggle('selected',b.dataset.cloud===cloud));
+  storage();cards();clockTick();
+}
+function clockTick(){
+  const sec=Math.floor(runtime());
+  if(running()){
+    txt('uptime',[Math.floor(sec/3600),Math.floor(sec/60)%60,sec%60].map(n=>String(n).padStart(2,'0')).join(':'));
+    const interval=Number($('reminder').value)*60;
+    const period=Math.floor(sec/interval);
+    if(period>reminded&&$('reminderEnabled').checked){toast('Runtime reminder · '+Math.floor(sec/60)+' minutes');}
+    reminded=period;
+  }
+  const sessionCost=cost+(running()?(runtime()-elapsed)*(price(allocated)+diskFee()+localGB()*.1/720)/3600:0);
+  txt('podCost',allocated?money(sessionCost):'—');txt('podCostNote','Simulated');$('podCostNote').hidden=!allocated;txt('session',lastCost===null?'—':money(lastCost));
+}
+function pause(){
+  if(running()){const total=runtime();cost+=(total-elapsed)*(price(allocated)+diskFee()+localGB()*.1/720)/3600;elapsed=total;}
+}
+$('start').onclick=()=>{
+  const resume=status==='STOPPED';
+  const begin=()=>{if(!resume){
+    allocated=$('strategy').value==='cheap'&&$('multiSelect').checked?[...selected].sort((a,b)=>price(a)-price(b))[0]:selected[0];
+    deployments++;elapsed=cost=reminded=0;
+  }
+  since=performance.now();status='RUNNING';log((resume?'Resumed':'Deployed')+' · '+allocated.name+' × '+count());render();toast(resume?'Pod resumed':'Deployment complete');};
+  if(resume){begin();return;}
+  status='MONITORING';log('Monitoring started');render();deploymentTimer=setTimeout(begin,poll*1000);
+};
+$('stop').onclick=()=>confirmAction('Stop?','Stop this simulated session.',()=>{
+  clearTimeout(deploymentTimer);pause();status=allocated?'STOPPED':'STANDBY';log(allocated?'Pod stopped':'Monitoring stopped');render();toast('Stopped');
+});
+$('terminate').onclick=()=>confirmAction('Terminate Pod?','End this simulated session and release its local storage.',()=>{
+  pause();lastCost=cost;status='STANDBY';allocated=null;log('Pod terminated');render();toast('Terminated');
+});
+const windows=[['Minute',60,18,120],['Hour',3600,460,6000],['Daily',86400,8200,120000]];
+function quota(button) {
+  const reads=mode()==='network'?2:1, n=Number(button?.dataset.poll)||poll, hints=[];
+  $('quotaBars').replaceChildren();
+  for(const [label,seconds,used,limit] of windows){
+    const addition=button?Math.min(limit-used,reads*Math.ceil(seconds/n)):0;
+    const row=el('div','quota-row'), track=el('div','quota-track'), fill=el('i'), forecast=el('span','quota-forecast');
+    fill.style.width=100*used/limit+'%';forecast.style.left=fill.style.width;forecast.style.width=100*addition/limit+'%';
+    forecast.classList.toggle('high',(used+addition)/limit>=.9);forecast.classList.toggle('warn',(used+addition)/limit>=.7&&(used+addition)/limit<.9);
+    track.append(fill,forecast);row.append(el('span','quota-name',label),el('span','quota-value'+(button?' estimated':''),(used+addition).toLocaleString('en-US')+' / '+limit.toLocaleString('en-US')),track);$('quotaBars').append(row);
+    hints.push(label+' +'+addition.toLocaleString('en-US'));
+  }
+  $('quotaPreviewKey').hidden=!button;
+  if(button){
+    txt('pollTip',n+'s · Estimated to reset · '+hints.join(' · '));$('pollTip').hidden=false;
+    const r=button.getBoundingClientRect(),tip=$('pollTip');
+    tip.style.left=Math.max(4,Math.min(innerWidth-tip.offsetWidth-4,r.right-tip.offsetWidth))+'px';tip.style.top=Math.max(4,r.top-tip.offsetHeight-5)+'px';
+  }
+}
+function hidePreview(){previewButton=null;$('pollTip').hidden=true;quota(null);}
+function showPreview(b){previewButton=b;quota(b);}
+all('[data-poll]').forEach(b=>{
+  b.setAttribute('aria-describedby','pollTip');
+  b.onpointerenter=b.onfocus=()=>showPreview(b);
+  b.onpointerleave=b.onblur=hidePreview;
+  b.onclick=()=>{
+    const choose=()=>{poll=Number(b.dataset.poll);if(poll===1)acknowledged=true;
+      $('pollSeconds').value=poll;all('[data-poll]').forEach(x=>x.setAttribute('aria-pressed',x===b));render();showPreview(b);};
+    if(b.dataset.poll==='1'&&!acknowledged)confirmAction('Enable 1-second polling?','Uses more API calls. JackPod automatically slows or pauses GPU searches near the rate limit.',choose);
+    else choose();
+  };
+});
+document.addEventListener('pointerdown',e=>{if(previewButton&&!e.target.closest('[data-poll]'))hidePreview();});
+$('settingsQuotaBadge').className=$('dashboardQuotaBadge').className='usage-badge healthy';
+txt('settingsQuotaBadge','Healthy');txt('dashboardQuotaBadge','API Usage · Healthy');
+for(const gb of [...new Set(catalog.map(g=>g.vram))].sort((a,b)=>a-b))$('vram').add(new Option(gb+' GB',gb));
+for(const id of ['gpuSearch','vram','sort','favoritesOnly','stock'])$(id).oninput=cards;
+all('[data-cloud]').forEach(b=>b.onclick=()=>{cloud=b.dataset.cloud;if(cloud==='COMMUNITY'&&['network','global'].includes(mode()))$('storageMode').value='none';render();});
+$('gpuCount').onchange=render;
+for(const [id,other] of [['priorityEnabled','multiSelect'],['multiSelect','priorityEnabled']]){
+  $(id).onchange=()=>{$(other).checked=false;if(!$(id).checked)selected=selected.slice(0,1);if(id==='priorityEnabled')selected=selected.slice(0,5);render();};
+}
+function bindSize(number,range,initial){
+  $(range).value=$(number).value=initial;
+  $(range).oninput=()=>{$(number).value=$(range).value;render();};
+  $(number).onchange=()=>{$(number).value=Math.max(+$(number).min,Math.min(+$(number).max,Math.round(Number($(number).value)||initial)));$(range).value=$(number).value;render();};
+}
+bindSize('disk','diskRange',50);bindSize('volumeDiskGB','volumeDiskRange',20);
+$('storageMode').onchange=()=>{
+  if(['network','global'].includes(mode())){cloud='SECURE';$('networkVolume').replaceChildren(new Option(mode()==='global'?'Sample archive':'Sample library · 1200 GB','sample'));}
+  render();
+};
+$('reloadVolumes').onclick=()=>txt('volumeHint','Sample inventory refreshed.');
+function storageTip(){
+  const tip=$('storageInfoTooltip'),r=$('storageInfoButton').getBoundingClientRect();
+  txt('storageInfoTooltip','Sample library · Standard · 1,200 GB · '+hourly(existing)+(mode()==='global'?' · Global rate unavailable':''));
+  tip.hidden=false;tip.style.right='18px';tip.style.top=(r.top-tip.offsetHeight-4)+'px';
+}
+$('storageInfoButton').onfocus=$('storageInfoButton').onpointerenter=$('storageInfoButton').onclick=storageTip;
+$('storageInfoButton').onblur=$('storageInfoButton').onpointerleave=()=>$('storageInfoTooltip').hidden=true;
+const templates={official:['PyTorch','TensorFlow'],verified:['Studio Notebook'],community:['Image Workshop'],mine:[]};
+let candidate;
+function templateList(){
+  $('templateDetail').hidden=true;$('templateList').replaceChildren();
+  for(const name of templates[$('templateSource').value].filter(n=>n.toLowerCase().includes($('templateSearch').value.toLowerCase()))){
+    const b=el('button','',name);b.append(el('small','','Versions & variants ›'));
+    b.onclick=()=>{candidate=name;txt('templateDetailName',name);$('templateDetail').hidden=false;$('applyTemplate').disabled=false;};
+    $('templateList').append(b);
+  }
+  if(!$('templateList').children.length)txt('templateList','No matching templates.');
+}
+for(const v of ['Stable','Previous'])$('templateVersion').add(new Option(v));
+for(const v of ['Standard','Notebook'])$('templateVariant').add(new Option(v));
+function applyTemplate(name,gb){template=name;templateDisk=gb;render();openPage('gpu');}
+$('applyTemplate').onclick=()=>applyTemplate([candidate,$('templateVersion').value,$('templateVariant').value].join(' · '),20);
+$('defaultTemplate').onclick=()=>applyTemplate('ComfyUI 0.45.0',0);
+$('templateSearch').oninput=$('templateSource').onchange=$('templateRefresh').onclick=templateList;
+$('notification').checked=$('reminderEnabled').checked=$('keepRunning').checked=true;
+$('notification').onchange=()=>toast('Notifications '+($('notification').checked?'on':'off'),true);
+txt('notificationSettings','Browser preview');$('notificationSettings').onclick=()=>toast('Preview notification');
+$('soundPreview').disabled=true;$('soundVolume').value=100;
+$('soundVolume').oninput=()=>txt('soundVolumeText',$('soundVolume').value+'%');
+$('autoStopHours').value=8;$('lowBalanceAlert').value=10;
+txt('balance','$48.60');txt('deployCount','0');
+templateList();openPage('dashboard');render();setInterval(clockTick,250);
+</script></body></html>
