@@ -14,6 +14,11 @@ main h1{letter-spacing:-.02em}
 header{align-items:center}
 header .jackpod-brand{display:inline-flex;align-items:center;min-height:36px}
 header .jackpod-brand img{display:block;width:108px;height:auto}
+
+/* Full-page JackPod background */
+body{isolation:isolate;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(90deg,rgba(19,20,22,.97) 0%,rgba(19,20,22,.83) 32%,rgba(19,20,22,.54) 61%,rgba(19,20,22,.23) 100%),linear-gradient(180deg,rgba(19,20,22,.36),rgba(19,20,22,.28) 45%,rgba(19,20,22,.86)),url("jackpod-hero.jpg");background-size:cover;background-position:center,center,68% center;background-repeat:no-repeat}
+@media(max-width:550px){body::before{background-image:linear-gradient(90deg,rgba(19,20,22,.94),rgba(19,20,22,.68)),linear-gradient(180deg,transparent,rgba(19,20,22,.7)),url("jackpod-hero.jpg");background-position:center,center,60% center}}
 </style></head>
 <body><header><a class="jackpod-brand" href="index.html" aria-label="JackPod home"><img src="jackpod-ci.png" width="108" height="28" alt="JackPod"></a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="guide.html" aria-current="page">Getting Started</a><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a></nav></header>
 <main><h1>Getting Started</h1><p class="lead">Get familiar with JackPod before deploying real GPUs.</p>
