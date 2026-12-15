@@ -31,12 +31,38 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .demo-note{text-align:center;color:var(--quiet);font-size:.9rem;margin:1rem auto 0}
 @media(max-width:760px){.demo-scroll iframe{min-width:0;height:clamp(540px,calc(100svh - 90px),720px)}}
 .demo-mobile-open{display:none;margin:10px auto 0;text-align:center}@media(max-width:700px){.demo-mobile-open{display:block}}
+
+/* Phone preview: fit the entire Mac-style frame; keep full-size controls on their own page. */
+@media(max-width:700px){
+ .demo-scroll{position:relative;overflow:hidden;aspect-ratio:900/640}
+ .demo-scroll iframe{position:absolute;top:0;left:0;width:900px;min-width:900px;max-width:none;height:640px;transform:scale(var(--demo-scale,1));transform-origin:top left;pointer-events:none}
+ .demo-mobile-open a{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 .5rem;min-height:44px;padding:.45rem .85rem;border:1px solid var(--line);border-radius:8px;text-decoration:none}
+}
 </style></head>
 <body><header><a class="jackpod-brand" href="index.html" aria-label="JackPod home"><img src="jackpod-ci.png" width="108" height="28" alt="JackPod"></a><nav aria-label="Main navigation"><a href="index.html">About</a><a href="gallery.html" aria-current="page">Product Tour</a><a href="guide.html">Getting Started</a><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a></nav></header><main>
 <div class="hero-head"><h1><span>Pick GPUs.</span> <span>Go grab a coffee.</span></h1><h2>A more human way to use Runpod.</h2><p>Built by a working cinematographer who wanted to spend less time checking for GPUs and more time creating. Pick the GPUs you want to watch, then get back to work. See your Pod status, estimated costs, and usage at a glance.</p><section id="ko" lang="ko"><h2>Runpod를 더 쉽고, 한눈에.</h2><p>JackPod는 현역 촬영감독이 직접 겪은 불편에서 시작됐습니다. 원하는 GPU를 골라두고 하던 작업을 이어가세요. Pod 상태와 예상 비용, 사용량은 한눈에 확인할 수 있습니다.</p></section></div>
 <section id="demo" aria-label="JackPod web demo"><div class="demo-titlebar"><span class="demo-dots" aria-hidden="true"></span>JackPod</div><div class="demo-scroll"><iframe src="jackpod-demo.html?v=mobile-scroll-1" title="Interactive JackPod demo" sandbox="allow-scripts"></iframe></div></section>
-<p class="demo-mobile-open"><a href="jackpod-demo.html?v=mobile-scroll-1">Open full-screen demo</a></p>
+<p class="demo-mobile-open"><a href="jackpod-demo.html?v=mobile-scroll-1">Open full-screen demo <span lang="ko">전체 화면에서 체험</span></a></p>
 <p class="demo-note"><strong>Web demo.</strong> No real deployments or charges. Prices are illustrative.<br><span lang="ko">실제 배포 및 과금 없음. 표시 금액은 예시입니다.</span></p>
 <section class="release-cta" aria-labelledby="release-heading"><h2 id="release-heading">JackPod for macOS</h2><p class="coming-soon">Coming soon to the Mac App Store</p><p lang="ko">Mac App Store 출시 예정</p></section>
 </main><footer>JackPod for macOS · <a href="guide.html">Getting Started</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy Policy</a></footer>
-<script>(()=>{const f=document.querySelector('#demo iframe');if(!f)return;const fit=()=>f.contentWindow?.postMessage({type:'jackpod:layout',width:f.clientWidth,top:Math.max(0,Math.round(-f.getBoundingClientRect().top))},'*');f.addEventListener('load',fit);new ResizeObserver(()=>{if(f.clientWidth>640)f.style.height='';fit()}).observe(f.parentElement);window.addEventListener('scroll',fit,{passive:true});window.addEventListener('message',e=>{if(e.source!==f.contentWindow||e.origin!=='null'||e.data?.type!=='jackpod:height'||f.clientWidth>640)return;const n=e.data.height;if(Number.isInteger(n)&&n>=220&&n<=9000)f.style.height=n+'px'});fit()})();</script></body></html>
+<script>(()=>{
+ const frame=document.querySelector('#demo iframe');if(!frame)return;
+ const scroll=frame.parentElement,phone=matchMedia('(max-width:700px)');
+ const fit=()=>{
+  const compact=phone.matches;
+  if(compact){
+   scroll.style.setProperty('--demo-scale',scroll.clientWidth/900);
+   frame.style.height='';frame.inert=true;frame.setAttribute('tabindex','-1');frame.setAttribute('aria-hidden','true');
+  }else{
+   scroll.style.removeProperty('--demo-scale');frame.inert=false;frame.removeAttribute('tabindex');frame.removeAttribute('aria-hidden');
+  }
+  frame.contentWindow?.postMessage({type:'jackpod:layout',width:frame.clientWidth,top:compact?0:Math.max(0,Math.round(-frame.getBoundingClientRect().top))},'*');
+ };
+ frame.addEventListener('load',fit);
+ new ResizeObserver(()=>{if(!phone.matches&&frame.clientWidth>640)frame.style.height='';fit()}).observe(scroll);
+ phone.addEventListener('change',fit);
+ window.addEventListener('scroll',()=>{if(!phone.matches)fit()},{passive:true});
+ window.addEventListener('message',e=>{if(phone.matches||e.source!==frame.contentWindow||e.origin!=='null'||e.data?.type!=='jackpod:height'||frame.clientWidth>640)return;const n=e.data.height;if(Number.isInteger(n)&&n>=220&&n<=9000)frame.style.height=n+'px'});
+ fit();
+})();</script></body></html>
