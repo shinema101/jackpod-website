@@ -33,19 +33,23 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .demo-intro{max-width:924px;text-align:center;margin:0 auto 1.1rem}
 .demo-intro h2{margin:0 0 .45rem;color:var(--accent);font-size:clamp(1.3rem,3.7vw,1.8rem)}
 .demo-intro p{margin:.22rem 0;color:var(--quiet);font-size:.94rem}
-.demo-mobile-open{display:none}
-@media(max-width:700px){.demo-mobile-open{display:block;margin:.75rem auto .15rem;text-align:center}}
+.demo-expand{display:none}
+@media(max-width:700px){
+ .demo-titlebar{height:44px;padding-top:0;display:grid;place-items:center}
+ .demo-dots{top:16px}
+ .demo-expand{position:absolute;inset:0 0 0 auto;width:44px;display:grid;place-items:center;color:var(--accent);border-radius:8px}
+ .demo-expand:focus-visible{outline-offset:-4px}
+}
 
 /* Phone preview: fit the entire Mac-style frame; keep full-size controls on their own page. */
 @media(max-width:700px){
  .demo-scroll{position:relative;overflow:hidden;aspect-ratio:900/640}
  .demo-scroll iframe{position:absolute;top:0;left:0;width:900px;min-width:900px;max-width:none;height:640px;transform:scale(var(--demo-scale,1));transform-origin:top left;pointer-events:none}
- .demo-mobile-open a{background:#28211a;color:var(--accent);display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 .5rem;min-height:44px;padding:.45rem .85rem;border:1px solid var(--line);border-radius:8px;text-decoration:none}
 }
 
 /* Landscape play mode preserves the Mac layout in either phone orientation. */
 body.landscape-play{overflow:hidden;background:#141412}
-.landscape-play::before,.landscape-play>header,.landscape-play>footer,.landscape-play .hero-head,.landscape-play .demo-mobile-open,.landscape-play .demo-note,.landscape-play .release-cta{display:none}
+.landscape-play::before,.landscape-play>header,.landscape-play>footer,.landscape-play .hero-head,.landscape-play .demo-note,.landscape-play .release-cta{display:none}
 .landscape-play .demo-intro{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .landscape-play .play-bar{display:flex;align-items:center;justify-content:space-between;gap:.4rem;position:fixed;top:0;left:0;right:0;z-index:2;padding:0 .85rem;min-height:44px;font-size:.78rem;color:var(--quiet)}
 .landscape-play .play-bar a{display:inline-flex;gap:.35rem;align-items:center;min-height:44px}
@@ -59,10 +63,9 @@ body.landscape-play{overflow:hidden;background:#141412}
 <div class="hero-head"><h1><span>Pick GPUs.</span> <span>Go grab a coffee.</span></h1><h2>A more human way to use Runpod.</h2><p>Built by a working cinematographer who wanted to spend less time checking for GPUs and more time creating. Pick the GPUs you want to watch, then get back to work. See your Pod status, estimated costs, and usage at a glance.</p><section id="ko" lang="ko"><h2>Runpod를 더 쉽고, 한눈에.</h2><p>JackPod는 현역 촬영감독이 겪은 불편에서 시작됐습니다. 원하는 GPU를 골라두고 하던 작업을 이어가세요. Pod 상태와 예상 비용, 사용량을 한눈에 확인할 수 있습니다.</p></section></div>
 <div class="demo-intro">
 <h2 id="demo-heading">Take JackPod <em>for a spin</em>.</h2>
-<div class="demo-mobile-open"><a href="gallery.html?play=landscape">Play in landscape <span lang="ko">가로로 체험</span></a></div>
 </div>
 <div class="play-bar" hidden><a href="gallery.html#demo-heading">‹ Back <span lang="ko">돌아가기</span></a><span>No real charges · <span lang="ko">실제 과금 없음</span></span></div>
-<section id="demo" aria-labelledby="demo-heading"><div class="demo-titlebar"><span class="demo-dots" aria-hidden="true"></span>JackPod</div><div class="demo-scroll"><iframe src="jackpod-demo.html?v=demo-gpu100-3" title="Interactive JackPod demo" sandbox="allow-scripts"></iframe></div></section>
+<section id="demo" aria-labelledby="demo-heading"><div class="demo-titlebar"><span class="demo-dots" aria-hidden="true"></span>JackPod<a class="demo-expand" href="gallery.html?play=landscape" aria-label="Open landscape demo / 가로로 체험"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9 4 4m0 4V4h4m7 5 5-5m-4 0h4v4M9 15l-5 5m4 0H4v-4m11-1 5 5m0-4v4h-4"/></svg></a></div><div class="demo-scroll"><iframe src="jackpod-demo.html?v=demo-gpu100-3" title="Interactive JackPod demo" sandbox="allow-scripts"></iframe></div></section>
 <p class="demo-note">No real deployments or charges. Prices are illustrative.<br><span lang="ko">실제 배포 및 과금 없음. 표시 금액은 예시입니다.</span></p>
 <section class="release-cta" aria-labelledby="release-heading"><h2 id="release-heading">JackPod for macOS</h2><p class="coming-soon">Coming soon to the Mac App Store</p><p lang="ko">Mac App Store 출시 예정</p></section>
 </main><footer>JackPod for macOS · <a href="guide.html">Getting Started</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy Policy</a></footer>
