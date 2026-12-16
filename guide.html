@@ -21,17 +21,16 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 @media(max-width:550px){body::before{background-image:linear-gradient(90deg,rgba(19,20,22,.94),rgba(19,20,22,.68)),linear-gradient(180deg,transparent,rgba(19,20,22,.7)),url("jackpod-hero.jpg");background-position:center,center,60% center}}
 </style></head>
 <body><header><a class="jackpod-brand" href="index.html" aria-label="JackPod home"><img src="jackpod-ci.png" width="108" height="28" alt="JackPod"></a><nav aria-label="Main navigation"><a href="index.html">About</a><a href="gallery.html">Web Demo</a><a href="guide.html" aria-current="page">Getting Started</a><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a></nav></header>
-<main><h1>Getting Started</h1><p class="lead">Get familiar with JackPod before deploying real GPUs.</p>
-<p><a href="#ko" lang="ko">한국어 번역 ↓</a></p><h2>1. Connect Runpod</h2><p>An API lets apps communicate with each other. JackPod needs a Runpod API key to connect to your account, check GPU availability, and manage Pods. Think of it as a pass that proves JackPod is allowed to access your account.</p><p>Create a key in a Runpod account you’re authorized to manage, then enter it in JackPod. Never send the key to support.</p><h2>2. Choose how JackPod looks for a GPU</h2>
+<main><h1>Getting Started</h1>
+<p><a href="#ko" lang="ko">한국어 번역 ↓</a></p><h2>1. Connect Runpod</h2><p>An API lets apps communicate. Your Runpod API key lets JackPod connect to your account, check GPU availability, and manage Pods.</p><p>Create a key in a Runpod account you’re authorized to manage, then enter it in JackPod. Never send the key to support.</p><h2>2. Choose how JackPod looks for a GPU</h2>
 <p><strong>Multi-select:</strong> Pick several GPU candidates instead of waiting for a single model. Choose the first available option or the lowest available price among your picks.</p>
 <p><strong>JackPod Mode:</strong> Rank GPU candidates in your preferred order. JackPod starts with your top choice, then adds the next candidate at each interval you set while continuing to check your higher-ranked choices.</p>
-<h2>3. Check the deployment</h2><p>Review your GPU, template, disk settings and estimated cost before you click Start. If a request times out or the result is unclear, check your existing resources directly in Runpod before trying again.</p><h2>4. Check your Pod when you’re done</h2><p>Closing the JackPod window or quitting the app does not stop a running Pod.</p>
+<h2>3. Before deployment</h2><p>Review your GPU, template, disk settings and estimated cost before you click Start. If a request times out or the result is unclear, check your existing resources directly in Runpod before trying again.</p><h2>4. Check your Pod when you’re done</h2><p>Closing the JackPod window or quitting the app does not stop a running Pod.</p>
 <ul><li><strong>Stop</strong> the Pod if you plan to use it again.</li><li><strong>Terminate</strong> the Pod if you no longer need it. Back up important files first. Terminating deletes data on the Pod’s own disks.</li></ul>
 <p>Confirm the result in Runpod. Storage you keep can still incur charges.</p><p><a href="support.html">Troubleshooting and support</a></p>
 <section id="ko" lang="ko" aria-labelledby="ko-heading">
 <h2 id="ko-heading">시작하기</h2>
-<p class="lead">실제 GPU를 띄우기 전에 JackPod를 먼저 둘러보세요.</p>
-<h3>1. Runpod 연결하기</h3><p>API는 앱끼리 통신하는 방법입니다. JackPod가 GPU 재고를 확인하고 Pod를 관리하려면 먼저 Runpod API 키가 필요합니다. 이 키는 JackPod에 계정 접근 권한이 있음을 보여주는 출입증과 같습니다.</p><p>관리 권한이 있는 Runpod 계정에서 API 키를 만들어 JackPod에 입력하세요. 키를 고객지원에 보내지 마세요.</p>
+<h3>1. Runpod 연결하기</h3><p>API는 앱끼리 통신하는 방법입니다. JackPod는 Runpod API 키로 계정에 연결해 GPU 재고를 확인하고 Pod를 관리합니다.</p><p>관리 권한이 있는 Runpod 계정에서 API 키를 만들어 JackPod에 입력하세요. 키를 고객지원에 보내지 마세요.</p>
 <h3>2. GPU를 찾는 방식 선택하기</h3>
 <p><strong>Multi-select:</strong> GPU 한 모델만 기다리지 말고 후보를 여러 개 선택하세요. 후보 중 가장 먼저 사용 가능한 GPU나, 사용 가능한 것 중 가장 저렴한 GPU를 고를 수 있습니다.</p>
 <p><strong>JackPod Mode:</strong> 원하는 순서대로 GPU 후보에 우선순위를 정하세요. 1순위부터 확인하고, 정해둔 간격마다 다음 순위를 탐색에 추가합니다. 앞선 순위도 계속 확인합니다.</p>
