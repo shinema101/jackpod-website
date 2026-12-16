@@ -31,7 +31,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .demo-note{text-align:center;color:var(--quiet);font-size:.9rem;margin:1rem auto 0}
 @media(max-width:760px){.demo-scroll iframe{min-width:0;height:clamp(540px,calc(100svh - 90px),720px)}}
 .demo-intro{max-width:924px;text-align:center;margin:0 auto 1.1rem}
-.demo-intro h2{margin:0 0 .45rem;color:var(--accent);font-size:clamp(1.3rem,3.7vw,1.8rem)}
+.demo-intro h1{margin:0 0 .45rem;color:var(--accent);font-size:clamp(1.3rem,3.7vw,1.8rem)}
 .demo-intro p{margin:.22rem 0;color:var(--quiet);font-size:.94rem}
 .demo-expand{display:none}
 @media(max-width:700px){
@@ -60,13 +60,13 @@ body.landscape-play{overflow:hidden;background:#141412}
 @media(orientation:portrait){.landscape-play #demo{--play-width:min(calc(100dvh - 64px),calc((100dvw - 20px) * 1.40625),902px);transform:translate(-50%,-50%) rotate(90deg)}}
 </style><script>if(new URLSearchParams(location.search).get("play")==="landscape")document.documentElement.classList.add("play-query");</script></head>
 <body><script>if(document.documentElement.classList.contains("play-query"))document.body.classList.add("landscape-play");</script><header><a class="jackpod-brand" href="index.html" aria-label="JackPod home"><img src="jackpod-ci.png" width="108" height="28" alt="JackPod"></a><nav aria-label="Main navigation"><a href="index.html">About</a><a href="gallery.html" aria-current="page">Web Demo</a><a href="guide.html">Getting Started</a><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a></nav></header><main>
-<div class="hero-head"><h1><span>Pick GPUs.</span> <span>Go grab a coffee.</span></h1><h2>A more human way to use Runpod.</h2><p>Built by a working cinematographer who wanted to spend less time checking for GPUs and more time creating. Pick the GPUs you want to watch, then get back to work. See your Pod status, estimated costs, and usage at a glance.</p><section id="ko" lang="ko"><h2>Runpod를 더 쉽고, 한눈에.</h2><p>JackPod는 현역 촬영감독이 겪은 불편에서 시작됐습니다. 원하는 GPU를 골라두고 하던 작업을 이어가세요. Pod 상태와 예상 비용, 사용량을 한눈에 확인할 수 있습니다.</p></section></div>
 <div class="demo-intro">
-<h2 id="demo-heading">Take JackPod <em>for a spin</em>.</h2>
+<h1 id="demo-heading">Take JackPod <em>for a spin</em>.</h1>
+<p>No real deployments or charges. Prices are illustrative.</p>
+<p lang="ko"><span id="ko"></span>실제 배포 및 과금 없음. 표시 금액은 예시입니다.</p>
 </div>
 <div class="play-bar" hidden><a href="gallery.html#demo-heading">‹ Back <span lang="ko">돌아가기</span></a><span>No real charges · <span lang="ko">실제 과금 없음</span></span></div>
 <section id="demo" aria-labelledby="demo-heading"><div class="demo-titlebar"><span class="demo-dots" aria-hidden="true"></span>JackPod<a class="demo-expand" href="gallery.html?play=landscape&amp;v=keypad-fit" aria-label="Open landscape demo / 가로로 체험"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9 4 4m0 4V4h4m7 5 5-5m-4 0h4v4M9 15l-5 5m4 0H4v-4m11-1 5 5m0-4v4h-4"/></svg></a></div><div class="demo-scroll"><iframe src="jackpod-demo.html?v=demo-gpu100-3" title="Interactive JackPod demo" sandbox="allow-scripts"></iframe></div></section>
-<p class="demo-note">No real deployments or charges. Prices are illustrative.<br><span lang="ko">실제 배포 및 과금 없음. 표시 금액은 예시입니다.</span></p>
 <section class="release-cta" aria-labelledby="release-heading"><h2 id="release-heading">JackPod for macOS</h2><p class="coming-soon">Coming soon to the Mac App Store</p><p lang="ko">Mac App Store 출시 예정</p></section>
 </main><footer>JackPod for macOS · <a href="guide.html">Getting Started</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy Policy</a></footer>
 <script>(()=>{
