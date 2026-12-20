@@ -19,25 +19,50 @@ header .jackpod-brand img{display:block;width:108px;height:auto}
 body{isolation:isolate;min-height:100vh}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(90deg,rgba(19,20,22,.97) 0%,rgba(19,20,22,.83) 32%,rgba(19,20,22,.54) 61%,rgba(19,20,22,.23) 100%),linear-gradient(180deg,rgba(19,20,22,.36),rgba(19,20,22,.28) 45%,rgba(19,20,22,.86)),url("jackpod-hero.jpg");background-size:cover;background-position:center,center,68% center;background-repeat:no-repeat}
 @media(max-width:550px){body::before{background-image:linear-gradient(90deg,rgba(19,20,22,.94),rgba(19,20,22,.68)),linear-gradient(180deg,transparent,rgba(19,20,22,.7)),url("jackpod-hero.jpg");background-position:center,center,60% center}}
-</style></head>
+
+.permission-table{border-collapse:collapse;margin:.7rem 0 1rem;max-width:100%}.permission-table th,.permission-table td{padding:.28rem .9rem;border-bottom:1px solid var(--line);text-align:center}.permission-table th:first-child{text-align:left;padding-left:0}.permission-table tbody th{font-weight:400}</style></head>
 <body><header><a class="jackpod-brand" href="index.html" aria-label="JackPod home"><img src="jackpod-ci-v2.png" width="108" height="24" alt="JackPod"></a><nav aria-label="Main navigation"><a href="index.html">About</a><a href="gallery.html">Web Demo</a><a href="guide.html" aria-current="page">Getting Started</a><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a></nav></header>
 <main><h1>Getting Started</h1>
-<p><a href="#ko" lang="ko">한국어 번역 ↓</a></p><h2>1. Connect Runpod</h2><p>An API lets apps communicate. Your Runpod API key lets JackPod connect to your account, check GPU availability, and manage Pods.</p><p>Create a key in a Runpod account you’re authorized to manage, then enter it in JackPod. Never send the key to support.</p><h2>2. Choose how JackPod looks for a GPU</h2>
-<p><strong>Multi-select:</strong> Pick several GPU candidates instead of waiting for a single model. Choose the first available option or the lowest available price among your picks.</p>
-<p><strong>JackPod Mode:</strong> Rank GPU candidates in your preferred order. JackPod starts with your top choice, then adds the next candidate at each interval you set while continuing to check your higher-ranked choices.</p>
-<h2>3. Before deployment</h2><p>Review your GPU, template, disk settings and estimated cost before you click Start. If a request times out or the result is unclear, check your existing resources directly in Runpod before trying again.</p><h2>4. Check your Pod when you’re done</h2><p>Closing the JackPod window or quitting the app does not stop a running Pod.</p>
-<ul><li><strong>Stop</strong> the Pod if you plan to use it again.</li><li><strong>Terminate</strong> the Pod if you no longer need it. Back up important files first. Terminating deletes data on the Pod’s own disks.</li></ul>
-<p>Confirm the result in Runpod. Storage you keep can still incur charges.</p><p><a href="support.html">Troubleshooting and support</a></p>
+<p><a href="#ko" lang="ko">한국어 번역 ↓</a></p><h2>1. Connect Runpod</h2>
+<p>Once JackPod is installed, follow its prompts to allow notifications on your Mac. In Runpod, go to <strong>Credentials → API keys → Create API Key</strong>.</p>
+<p><em>An API key is like a password that lets one app talk to another.</em></p>
+<p>Name the key <strong>JackPod</strong>, select <strong>Never expire</strong> under <strong>Expires</strong>, and enable only these permissions in <strong>Developer API</strong>:</p>
+<table class="permission-table" aria-label="Developer API permissions"><thead><tr><th scope="col">Resource</th><th scope="col">Read</th><th scope="col">Write</th></tr></thead><tbody><tr><th scope="row">Pods</th><td>✓</td><td>✓</td></tr><tr><th scope="row">Volumes</th><td>✓</td><td>—</td></tr><tr><th scope="row">Templates</th><td>✓</td><td>—</td></tr><tr><th scope="row">Billing</th><td>✓</td><td>—</td></tr><tr><th scope="row">Catalog</th><td>✓</td><td>—</td></tr><tr><th scope="row">Account</th><td>✓</td><td>—</td></tr></tbody></table>
+<p>Copy the key, paste it into JackPod, and click <strong>Connect</strong>. Never share your API key, even with support.</p>
+<h2>2. Settings</h2>
+<p>Set up <strong>Runtime Reminder</strong>, <strong>Auto Stop</strong>, and any other options you want to use. A shorter <strong>Polling interval</strong> makes more API requests. Hover over an interval to preview its estimated API usage on the slider.</p>
+<h2>3. GPU</h2>
+<p><strong>Multi-select:</strong> Pick several GPU candidates. Let JackPod choose the first available GPU or prioritize the lowest-priced option that’s available.</p>
+<p><strong>JackPod Mode:</strong> Rank your GPU choices. JackPod checks your first choice first, then adds the next candidate at each interval you set. It keeps checking the higher-ranked choices as well.</p>
+<h2>4. Dashboard</h2>
+<p>Before you click Start, review your GPU, template, disk settings, and estimated cost. Click Start to begin checking for availability. The dashboard shows how many checks have run. When JackPod finds a match, it starts deploying a Pod. Once the Pod is up, the dashboard shows estimated cost, runtime, and resource usage.</p>
+<p>If a request times out or the deployment status is unclear, check directly in Runpod for an existing Pod before trying again.</p>
+<h2>5. When you’re done</h2>
+<p>Closing the JackPod window or quitting the app does not stop a running Pod.</p>
+<ul><li><strong>Stop</strong> a Pod you plan to use again. Storage charges may continue, depending on the type of storage.</li><li><strong>Terminate</strong> a Pod you no longer need. This deletes the data on the Pod’s own disks, so back up important files first.</li></ul>
+<p>Confirm the result in Runpod. Storage you keep can still incur charges.</p>
+<p><a href="support.html">Troubleshooting and support</a></p>
 <section id="ko" lang="ko" aria-labelledby="ko-heading">
 <h2 id="ko-heading">시작하기</h2>
-<h3>1. Runpod 연결하기</h3><p>API는 앱끼리 통신하는 방법입니다. JackPod는 Runpod API 키로 계정에 연결해 GPU 재고를 확인하고 Pod를 관리합니다.</p><p>관리 권한이 있는 Runpod 계정에서 API 키를 만들어 JackPod에 입력하세요. 키를 고객지원에 보내지 마세요.</p>
-<h3>2. GPU를 찾는 방식 선택하기</h3>
-<p><strong>Multi-select:</strong> GPU 한 모델만 기다리지 말고 후보를 여러 개 선택하세요. 후보 중 가장 먼저 사용 가능한 GPU나, 사용 가능한 것 중 가장 저렴한 GPU를 고를 수 있습니다.</p>
-<p><strong>JackPod Mode:</strong> 원하는 순서대로 GPU 후보에 우선순위를 정하세요. 1순위부터 확인하고, 정해둔 간격마다 다음 순위를 탐색에 추가합니다. 앞선 순위도 계속 확인합니다.</p>
-<h3>3. 배포 전 확인하기</h3><p>Start 버튼을 누르기 전에 GPU, 템플릿, 디스크 설정, 예상 비용을 확인하세요. 요청 시간이 초과되거나 배포 여부가 불확실하면 다시 시도하기 전에 Runpod에서 기존 리소스를 직접 확인하세요.</p>
-<h3>4. 작업을 마치면 Pod 상태 확인하기</h3><p>JackPod 창을 닫거나 앱을 종료해도 실행 중인 Pod는 멈추지 않습니다.</p>
-<ul><li>나중에 다시 쓸 Pod는 <strong>Stop(정지)</strong>하세요.</li><li>더 쓸 일이 없다면 <strong>Terminate(삭제)</strong>하세요. Pod 자체 디스크의 데이터가 삭제되므로 중요한 파일은 먼저 백업하세요.</li></ul>
-<p>처리 결과는 Runpod에서 확인하세요. 남겨둔 스토리지에는 요금이 계속 나올 수 있습니다.</p><p><a href="support.html#ko">문제 해결 및 고객지원</a></p>
+<h3>1. 런팟 연결하기</h3>
+<p>설치 후 잭포드의 안내에 따라 맥에서 알림을 허용하세요. 런팟 웹사이트에서 <strong>Credentials → API keys → Create API Key</strong>를 선택합니다.</p>
+<p><em>API 키는 프로그램끼리 통신할 때 쓰는 열쇠입니다.</em></p>
+<p>키 이름은 <strong>JackPod</strong>로 입력하고, <strong>Expires</strong>에서 <strong>Never expire</strong>를 체크하세요. <strong>Developer API</strong>에서 아래 항목만 체크합니다.</p>
+<table class="permission-table" aria-label="Developer API 권한"><thead><tr><th scope="col">Resource</th><th scope="col">Read</th><th scope="col">Write</th></tr></thead><tbody><tr><th scope="row">Pods</th><td>✓</td><td>✓</td></tr><tr><th scope="row">Volumes</th><td>✓</td><td>—</td></tr><tr><th scope="row">Templates</th><td>✓</td><td>—</td></tr><tr><th scope="row">Billing</th><td>✓</td><td>—</td></tr><tr><th scope="row">Catalog</th><td>✓</td><td>—</td></tr><tr><th scope="row">Account</th><td>✓</td><td>—</td></tr></tbody></table>
+<p>만든 키를 복사해 잭포드에 붙여 넣고 <strong>Connect</strong>를 누르세요. API 키는 비밀번호처럼 다루고, 고객지원을 포함해 누구에게도 보내지 마세요.</p>
+<h3>2. 설정 창</h3>
+<p><strong>실행 시간 알림(Runtime Reminder)</strong>, <strong>자동 정지(Auto Stop)</strong> 등 원하는 항목을 설정하세요. <strong>GPU 확인 간격(Polling interval)</strong>이 짧을수록 API 요청이 늘어납니다. 옵션에 포인터를 올리면 슬라이더에 예상 사용량이 표시됩니다.</p>
+<h3>3. GPU 창</h3>
+<p><strong>Multi-select:</strong> GPU 후보를 여러 개 고르세요. 먼저 사용 가능한 GPU를 선택하거나, 사용 가능한 후보 중 가장 저렴한 GPU를 우선하도록 설정할 수 있습니다.</p>
+<p><strong>JackPod Mode:</strong> GPU 후보에 우선순위를 정하세요. 1순위부터 확인하고, 설정한 시간이 지날 때마다 다음 순위도 탐색에 추가합니다. 앞선 순위는 계속 함께 확인합니다.</p>
+<h3>4. 대시보드</h3>
+<p>Start를 누르기 전에 GPU, 템플릿, 디스크 설정, 예상 비용을 확인하세요. Start를 누르면 탐색이 시작되고, 대시보드에서 탐색 횟수를 확인할 수 있습니다. 조건에 맞는 GPU를 찾으면 팟 배포가 시작됩니다. 팟이 켜지면 대시보드에 예상 요금, 실행 시간, 리소스 사용량이 표시됩니다.</p>
+<p>요청 시간이 초과되거나 배포 여부가 확실하지 않으면, 다시 시도하기 전에 런팟에서 팟이 생성됐는지 직접 확인하세요.</p>
+<h3>5. 작업을 마친 뒤</h3>
+<p>잭포드 창을 닫거나 앱을 종료해도 실행 중인 팟은 멈추지 않습니다.</p>
+<ul><li>나중에 다시 쓸 팟은 <strong>Stop(정지)</strong>하세요. 정지 후에도 스토리지 유형에 따라 요금이 계속 나올 수 있습니다.</li><li>더 쓸 일이 없다면 <strong>Terminate(삭제)</strong>하세요. 팟 자체 디스크의 데이터가 삭제되므로 중요한 파일은 먼저 백업하세요.</li></ul>
+<p>정지나 삭제가 반영됐는지 런팟에서 직접 확인하세요. 남겨둔 스토리지에는 요금이 계속 나올 수 있습니다.</p>
+<p><a href="support.html#ko">문제 해결 및 고객지원</a></p>
 </section>
 </main>
 <footer>JackPod for macOS · <a href="privacy.html">Privacy Policy</a> · <a href="support.html">Support</a></footer></body></html>
