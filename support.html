@@ -19,10 +19,20 @@ header .jackpod-brand img{display:block;width:108px;height:auto}
 body{isolation:isolate;min-height:100vh}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(90deg,rgba(19,20,22,.92) 0%,rgba(19,20,22,.88) 35%,rgba(19,20,22,.7) 65%,rgba(19,20,22,.4) 100%),linear-gradient(180deg,rgba(19,20,22,.24),rgba(19,20,22,.54)),url("jackpod-hero.jpg");background-size:cover;background-position:center,center,68% center;background-repeat:no-repeat}
 @media(max-width:550px){body::before{background-image:linear-gradient(90deg,rgba(19,20,22,.92),rgba(19,20,22,.80)),linear-gradient(180deg,transparent,rgba(19,20,22,.58)),url("jackpod-hero.jpg");background-position:center,center,60% center}}
-</style></head>
+
+.faq dl{margin:0 0 2rem}.faq dl>div+div{margin-top:1.2rem}.faq dt{font-weight:700}.faq dd{margin:.25rem 0 0;max-width:68ch}.faq dt,.faq dd{word-break:normal;overflow-wrap:anywhere}.faq:lang(ko) dt,.faq:lang(ko) dd{word-break:keep-all}</style></head>
 <body><header><a class="jackpod-brand" href="index.html" aria-label="JackPod home"><img src="jackpod-ci-v2.png" width="108" height="24" alt="JackPod"></a><nav aria-label="Main navigation"><a href="index.html">About</a><a href="gallery.html">Web Demo</a><a href="guide.html">Getting Started</a><a href="support.html" aria-current="page">Support</a><a href="privacy.html">Privacy Policy</a></nav></header>
-<main><h1>Support</h1><p class="lead">Help with JackPod and in-app purchases.</p>
-<p><a href="#ko" lang="ko">한국어 번역 ↓</a></p><h2>Before starting another GPU</h2><p>If a deployment fails or appears to stall, check your account's Pods in Runpod first. A request can succeed even if the reply does not reach the app.</p><h2>Purchases and cloud billing</h2><p>JackPod purchases through the Mac App Store are separate from Runpod usage charges. Use the Apple Account that made the purchase when restoring access. Check Runpod directly for cloud charges, Pod state, or retained storage.</p><h2>Contact JackPod support</h2><p>Email: <a href="mailto:jackpodsupport@gmail.com">jackpodsupport@gmail.com</a></p>
+<main><h1>Support</h1>
+<p><a href="#ko" lang="ko">한국어 번역 ↓</a></p><section class="faq" aria-labelledby="faq-en"><h2 id="faq-en">Frequently Asked Questions</h2>
+<dl>
+<div><dt>Does quitting JackPod stop my Pod?</dt><dd>No. Your Pod keeps running and accruing charges even after you quit JackPod. When you’re done, stop or terminate the Pod and check its status on Runpod.</dd></div>
+<div><dt>My deployment seems to have failed. Should I try again?</dt><dd>A Pod may have been created even if the request timed out. Check Runpod before trying again to avoid duplicate deployments.</dd></div>
+<div><dt>Does buying JackPod cover GPU costs?</dt><dd>No. The demo is free, and a one-time purchase unlocks the full app. Runpod bills you separately for GPU usage and storage.</dd></div>
+<div><dt>Why isn’t the purchase price showing?</dt><dd>Check your internet connection and make sure you’re signed in to the App Store. If <strong>Reload Price</strong> appears in Settings, click it to refresh the price.</dd></div>
+<div><dt>I’ve already purchased JackPod. Do I need to pay again?</dt><dd>No. Sign in to the App Store with the Apple Account you used for your original purchase, then click <strong>Restore Purchases</strong> in JackPod’s Settings.</dd></div>
+<div><dt>Why can’t I connect to Runpod?</dt><dd>Check that your API key is correct and that all the permissions listed in <a href="guide.html">Getting Started</a> are enabled. Never send your API key to support.</dd></div>
+</dl></section>
+<h2>Contact JackPod support</h2><p>Email: <a href="mailto:jackpodsupport@gmail.com">jackpodsupport@gmail.com</a></p>
 <ul>
 <li>Tell us your JackPod version, your macOS version, and what you were doing when the issue occurred.</li>
 <li>In the Mac app, go to <strong>History → Export TXT</strong> and attach the saved file to your email. It helps us troubleshoot.</li>
@@ -31,8 +41,15 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 </ul><p><a href="privacy.html">Privacy Policy</a> · <a href="https://www.apple.com/support/">Apple Support</a> · <a href="https://www.runpod.io/">Runpod</a></p>
 <section id="ko" lang="ko" aria-labelledby="ko-heading">
 <h2 id="ko-heading">고객지원</h2>
-<h3>GPU를 다시 띄우기 전에</h3><p>배포가 실패했거나 멈춘 것 같으면, 먼저 Runpod 계정의 Pods 목록을 확인하세요. 앱이 응답을 받지 못했어도 요청이 성공했을 수 있습니다.</p>
-<h3>앱 구매와 Runpod 요금</h3><p>Mac App Store에서 구매하는 JackPod 앱 가격과 Runpod 이용료는 별도입니다. 구매를 복원할 때는 처음 구매한 Apple 계정을 사용하세요. 클라우드 요금, Pod 상태, 남아 있는 스토리지는 Runpod에서 직접 확인하세요.</p>
+<section class="faq" aria-labelledby="faq-ko"><h3 id="faq-ko">자주 묻는 질문</h3>
+<dl>
+<div><dt>잭포드를 종료하면 팟도 멈추나요?</dt><dd>아니요. 실행 중인 팟은 앱을 닫아도 계속 돌아가고 요금도 발생합니다. 작업을 마치면 팟을 정지하거나 삭제한 뒤, 런팟에서 상태를 확인하세요.</dd></div>
+<div><dt>배포가 안 된 것 같은데 다시 눌러도 되나요?</dt><dd>응답 시간이 초과돼도 팟이 만들어졌을 수 있어요. 중복 배포를 막으려면 다시 시도하기 전에 런팟에서 팟이 생성됐는지 확인하세요.</dd></div>
+<div><dt>잭포드 구매에 GPU 사용료도 포함되나요?</dt><dd>아니요. 데모는 무료이고, 전체 기능은 한 번 결제하면 열립니다. GPU와 스토리지 사용료는 런팟에서 별도로 청구합니다.</dd></div>
+<div><dt>앱 구매 가격이 표시되지 않아요.</dt><dd>인터넷 연결과 App Store 로그인 상태를 확인하세요. Settings에 <strong>Reload Price</strong> 버튼이 보이면 눌러 가격을 다시 불러오세요.</dd></div>
+<div><dt>이미 구매했는데 다시 결제해야 하나요?</dt><dd>아니요. 처음 구매한 Apple 계정으로 App Store에 로그인하고, 잭포드 Settings에서 <strong>Restore Purchases</strong>를 누르세요.</dd></div>
+<div><dt>런팟 계정이 연결되지 않아요.</dt><dd>API 키가 맞는지, <a href="https://jackpod.cinemacolor.io/guide.html#ko">시작하기</a>에 나온 권한이 모두 체크되어 있는지 확인하세요. API 키는 고객지원에도 보내지 마세요.</dd></div>
+</dl></section>
 <h3>잭포드 지원팀에 문의하기</h3><p>이메일: <a href="mailto:jackpodsupport@gmail.com">jackpodsupport@gmail.com</a></p>
 <ul>
 <li>잭포드 버전, macOS 버전, 문제가 생겼을 때 어떤 작업을 하고 있었는지 알려주세요.</li>
