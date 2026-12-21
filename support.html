@@ -20,9 +20,7 @@ body{isolation:isolate;min-height:100vh}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(90deg,rgba(19,20,22,.92) 0%,rgba(19,20,22,.88) 35%,rgba(19,20,22,.7) 65%,rgba(19,20,22,.4) 100%),linear-gradient(180deg,rgba(19,20,22,.24),rgba(19,20,22,.54)),url("jackpod-hero.jpg");background-size:cover;background-position:center,center,68% center;background-repeat:no-repeat}
 @media(max-width:550px){body::before{background-image:linear-gradient(90deg,rgba(19,20,22,.92),rgba(19,20,22,.80)),linear-gradient(180deg,transparent,rgba(19,20,22,.58)),url("jackpod-hero.jpg");background-position:center,center,60% center}}
 
-.faq dl{margin:0 0 2rem}.faq dl>div+div{margin-top:1.2rem}.faq dt{font-weight:700}.faq dd{margin:.25rem 0 0;max-width:68ch}.faq dt,.faq dd{word-break:normal;overflow-wrap:anywhere}.faq:lang(ko) dt,.faq:lang(ko) dd{word-break:keep-all}
-.settings-guide{margin:2rem 0;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:.85rem;background:var(--panel);scroll-margin-top:1rem}.settings-guide summary{cursor:pointer;font-weight:700;color:var(--accent)}.settings-guide summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.settings-guide dl{margin:1rem 0}.settings-guide p:last-child{margin-bottom:0}
-</style></head>
+.faq dl{margin:0 0 2rem}.faq dl>div+div{margin-top:1.2rem}.faq dt{font-weight:700}.faq dd{margin:.25rem 0 0;max-width:68ch}.faq dt,.faq dd{word-break:normal;overflow-wrap:anywhere}.faq:lang(ko) dt,.faq:lang(ko) dd{word-break:keep-all}</style></head>
 <body><header><a class="jackpod-brand" href="index.html" aria-label="JackPod home"><img src="jackpod-ci-v2.png" width="108" height="24" alt="JackPod"></a><nav aria-label="Main navigation"><a href="index.html">About</a><a href="gallery.html">Web Demo</a><a href="guide.html">Getting Started</a><a href="support.html" aria-current="page">Support</a><a href="privacy.html">Privacy Policy</a></nav></header>
 <main><h1>Support</h1>
 <p><a href="#ko" lang="ko">한국어 번역 ↓</a></p><section class="faq" aria-labelledby="faq-en"><h2 id="faq-en">FAQ</h2>
@@ -34,22 +32,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <div><dt>I’ve already purchased JackPod. Do I need to pay again?</dt><dd>No. Sign in to the App Store with the Apple Account you used for your original purchase, then click <strong>Restore Purchases</strong> in JackPod’s Settings.</dd></div>
 <div><dt>Why can’t I connect to Runpod?</dt><dd>Check that your API key is correct and that all the permissions listed in <a href="guide.html">Getting Started</a> are enabled. Never send your API key to support.</dd></div>
 </dl></section>
-<details class="faq settings-guide" id="settings-en"><summary>Settings Guide</summary>
-<dl>
-<div><dt>Polling interval and API Usage</dt><dd>Set how often JackPod checks for available GPUs. The default is 2 seconds. Hover over an interval to preview estimated additional usage on the API Usage bars. JackPod slows down as it approaches Runpod’s API limits.</dd></div>
-<div><dt>Keep running when window is closed</dt><dd>When enabled, the red close button hides the window and JackPod keeps running in the menu bar. Quitting the app does not stop a Pod that’s already running.</dd></div>
-<div><dt>Menu Bar Display</dt><dd>Choose whether to show your Runpod balance, your Pod’s runtime, or both in the menu bar.</dd></div>
-<div><dt>Launch at Login</dt><dd>Open JackPod automatically when you sign in to your Mac. It doesn’t start a GPU search on its own.</dd></div>
-<div><dt>Auto Stop</dt><dd>Stop a Pod after the time you set. This only applies to Pods launched by JackPod, and the app must stay running and connected. Mac sleep can delay the stop. Container data can be lost, and storage charges may continue.</dd></div>
-<div><dt>Low balance alert</dt><dd>Get an alert when your Runpod balance drops below the amount you choose.</dd></div>
-<div><dt>Idle GPU alert</dt><dd>Get an alert when every GPU in a running Pod stays at 5% utilization or below for the time you choose. This alert does not stop the Pod.</dd></div>
-<div><dt>System notifications</dt><dd>Turn on JackPod notifications and make sure they’re allowed in macOS System Settings.</dd></div>
-<div><dt>Alert sound</dt><dd>Choose a sound, preview it, and adjust its volume.</dd></div>
-<div><dt>Runtime reminder</dt><dd>Get a reminder after your Pod has been running for the time you set. This reminder does not stop the Pod.</dd></div>
-</dl>
-<p><a href="guide.html">See Getting Started for Runpod setup and your first deployment</a></p>
-</details>
-
 <h2>Contact JackPod support</h2><p>Email: <a href="mailto:jackpodsupport@gmail.com">jackpodsupport@gmail.com</a></p>
 <ul>
 <li>Tell us your JackPod version, your macOS version, and what you were doing when the issue occurred.</li>
@@ -68,22 +50,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <div><dt>이미 구매했는데 다시 결제해야 하나요?</dt><dd>아니요. 처음 구매한 Apple 계정으로 App Store에 로그인하고, 잭포드 Settings에서 <strong>Restore Purchases</strong>를 누르세요.</dd></div>
 <div><dt>런팟 계정이 연결되지 않아요.</dt><dd>API 키가 맞는지, <a href="https://jackpod.cinemacolor.io/guide.html#ko">시작하기</a>에 나온 권한이 모두 체크되어 있는지 확인하세요. API 키는 고객지원에도 보내지 마세요.</dd></div>
 </dl></section>
-<details class="faq settings-guide" id="settings-ko"><summary>설정 안내</summary>
-<dl>
-<div><dt>GPU 확인 간격 (Polling interval) · API 사용량</dt><dd>GPU가 나왔는지 확인하는 간격입니다. 기본값은 2초예요. 간격 버튼에 커서를 올리면 API 사용량 막대에 예상 추가 사용량이 표시됩니다. 런팟의 API 한도에 가까워지면 잭포드가 확인 간격을 자동으로 늘립니다.</dd></div>
-<div><dt>창을 닫아도 계속 실행 (Keep running when window is closed)</dt><dd>이 설정을 켜면 빨간 닫기 버튼을 눌러도 창만 닫히고 잭포드는 메뉴 막대에서 계속 실행됩니다. 앱을 완전히 종료해도 이미 실행 중인 팟은 멈추지 않습니다.</dd></div>
-<div><dt>메뉴 막대 표시 (Menu Bar Display)</dt><dd>런팟 잔액과 팟 실행 시간 중 메뉴 막대에 표시할 항목을 고를 수 있어요.</dd></div>
-<div><dt>로그인할 때 실행 (Launch at Login)</dt><dd>맥에 로그인하면 잭포드가 자동으로 열립니다. GPU 탐색을 자동으로 시작하지는 않습니다.</dd></div>
-<div><dt>자동 정지 (Auto Stop)</dt><dd>정해 둔 시간이 지나면 잭포드로 배포한 팟을 정지합니다. 앱이 실행 중이고 런팟에 연결되어 있어야 하며, 맥이 잠자기 상태면 정지가 늦어질 수 있어요. 컨테이너 데이터는 사라질 수 있고 스토리지 요금은 계속 나올 수 있습니다.</dd></div>
-<div><dt>잔액 부족 알림 (Low balance alert)</dt><dd>런팟 잔액이 정해 둔 금액보다 낮아지면 알려줍니다.</dd></div>
-<div><dt>GPU 유휴 알림 (Idle GPU alert)</dt><dd>실행 중인 팟의 모든 GPU 사용률이 설정한 시간 동안 5% 이하로 유지되면 알려줍니다. 팟을 자동으로 정지하지는 않습니다.</dd></div>
-<div><dt>시스템 알림 (System notifications)</dt><dd>잭포드 알림을 켜고, macOS 시스템 설정에서도 잭포드의 알림을 허용해 주세요.</dd></div>
-<div><dt>알림 소리 (Alert sound)</dt><dd>알림음을 선택하고 미리 들어 보거나 볼륨을 조절할 수 있어요.</dd></div>
-<div><dt>실행 시간 알림 (Runtime reminder)</dt><dd>팟 실행 시간이 정해 둔 시간에 도달하면 알려줍니다. 팟을 자동으로 정지하지는 않습니다.</dd></div>
-</dl>
-<p><a href="guide.html#ko">런팟 연결 및 첫 배포는 시작하기에서</a></p>
-</details>
-
 <h3>잭포드 지원팀에 문의하기</h3><p>이메일: <a href="mailto:jackpodsupport@gmail.com">jackpodsupport@gmail.com</a></p>
 <ul>
 <li>잭포드 버전, macOS 버전, 문제가 생겼을 때 어떤 작업을 하고 있었는지 알려주세요.</li>
