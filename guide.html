@@ -22,6 +22,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
 .permission-table{border-collapse:collapse;margin:.7rem 0 1rem;max-width:100%}.permission-table th,.permission-table td{padding:.28rem .9rem;border-bottom:1px solid var(--line);text-align:center}.permission-table th:first-child{text-align:left;padding-left:0}.permission-table tbody th{font-weight:400}
 .guide-settings dl{margin:.4rem 0 1.3rem}.guide-settings dl>div+div{margin-top:.85rem}.guide-settings dt{font-weight:700}.guide-settings dd{margin:.15rem 0 0;max-width:68ch;overflow-wrap:anywhere}.guide-settings:lang(ko) dt,.guide-settings:lang(ko) dd{word-break:keep-all}#settings-en,#settings-ko{scroll-margin-top:1rem}
+
+.guide-settings > :is(h3,h4){color:var(--accent);font-size:1.12rem;font-weight:700;line-height:1.35;margin:1.65rem 0 .75rem;padding:.15rem 0 .15rem .65rem;border-inline-start:2px solid var(--accent)}
+.guide-settings > :is(h3,h4):first-child{margin-top:1.1rem}
 </style></head>
 <body><header><a class="jackpod-brand" href="index.html" aria-label="JackPod home"><img src="jackpod-ci-v2.png" width="108" height="24" alt="JackPod"></a><nav aria-label="Main navigation"><a href="index.html">About</a><a href="gallery.html">Web Demo</a><a href="guide.html" aria-current="page">Getting Started</a><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a></nav></header>
 <main><h1>Getting Started</h1>
@@ -79,7 +82,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <div class="guide-settings">
 <h4>GPU 탐색</h4>
 <dl>
-<div><dt>GPU 확인 간격 (Polling interval) · API 사용량</dt><dd>GPU가 나왔는지 확인하는 간격입니다. 기본값은 2초예요. 간격 버튼에 커서를 올리면 API 사용량 막대에 예상 추가 사용량이 표시됩니다. 런팟의 API 한도에 가까워지면 잭포드가 확인 간격을 자동으로 늘립니다.</dd></div>
+<div><dt>GPU 확인 간격 (Polling interval) · API 사용량</dt><dd>현재 사용 가능한 GPU를 확인하는 간격입니다. 기본값은 2초예요. 간격 버튼에 커서를 올리면 API 사용량 막대에 예상 추가 사용량이 표시됩니다. 런팟의 API 한도에 가까워지면 잭포드가 확인 간격을 자동으로 늘립니다.</dd></div>
 </dl>
 <h4>일반</h4>
 <dl>
