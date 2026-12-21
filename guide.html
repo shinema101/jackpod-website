@@ -20,7 +20,9 @@ body{isolation:isolate;min-height:100vh}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(90deg,rgba(19,20,22,.97) 0%,rgba(19,20,22,.83) 32%,rgba(19,20,22,.54) 61%,rgba(19,20,22,.23) 100%),linear-gradient(180deg,rgba(19,20,22,.36),rgba(19,20,22,.28) 45%,rgba(19,20,22,.86)),url("jackpod-hero.jpg");background-size:cover;background-position:center,center,68% center;background-repeat:no-repeat}
 @media(max-width:550px){body::before{background-image:linear-gradient(90deg,rgba(19,20,22,.94),rgba(19,20,22,.68)),linear-gradient(180deg,transparent,rgba(19,20,22,.7)),url("jackpod-hero.jpg");background-position:center,center,60% center}}
 
-.permission-table{border-collapse:collapse;margin:.7rem 0 1rem;max-width:100%}.permission-table th,.permission-table td{padding:.28rem .9rem;border-bottom:1px solid var(--line);text-align:center}.permission-table th:first-child{text-align:left;padding-left:0}.permission-table tbody th{font-weight:400}</style></head>
+.permission-table{border-collapse:collapse;margin:.7rem 0 1rem;max-width:100%}.permission-table th,.permission-table td{padding:.28rem .9rem;border-bottom:1px solid var(--line);text-align:center}.permission-table th:first-child{text-align:left;padding-left:0}.permission-table tbody th{font-weight:400}
+.guide-settings dl{margin:.4rem 0 1.3rem}.guide-settings dl>div+div{margin-top:.85rem}.guide-settings dt{font-weight:700}.guide-settings dd{margin:.15rem 0 0;max-width:68ch;overflow-wrap:anywhere}.guide-settings:lang(ko) dt,.guide-settings:lang(ko) dd{word-break:keep-all}#settings-en,#settings-ko{scroll-margin-top:1rem}
+</style></head>
 <body><header><a class="jackpod-brand" href="index.html" aria-label="JackPod home"><img src="jackpod-ci-v2.png" width="108" height="24" alt="JackPod"></a><nav aria-label="Main navigation"><a href="index.html">About</a><a href="gallery.html">Web Demo</a><a href="guide.html" aria-current="page">Getting Started</a><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a></nav></header>
 <main><h1>Getting Started</h1>
 <p><a href="#ko" lang="ko">한국어 번역 ↓</a></p><h2>1. Connect Runpod</h2>
@@ -29,8 +31,31 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <p>Name the key <strong>JackPod</strong>, select <strong>Never expire</strong> under <strong>Expires</strong>, and enable only these permissions in <strong>Developer API</strong>:</p>
 <table class="permission-table" aria-label="Developer API permissions"><thead><tr><th scope="col">Resource</th><th scope="col">Read</th><th scope="col">Write</th></tr></thead><tbody><tr><th scope="row">Pods</th><td>✓</td><td>✓</td></tr><tr><th scope="row">Volumes</th><td>✓</td><td>—</td></tr><tr><th scope="row">Templates</th><td>✓</td><td>—</td></tr><tr><th scope="row">Billing</th><td>✓</td><td>—</td></tr><tr><th scope="row">Catalog</th><td>✓</td><td>—</td></tr><tr><th scope="row">Account</th><td>✓</td><td>—</td></tr></tbody></table>
 <p>Copy the key, paste it into JackPod, and click <strong>Connect</strong>. Never share your API key, even with support.</p>
-<h2>2. Settings</h2>
-<p>Set up <strong>Runtime Reminder</strong>, <strong>Auto Stop</strong>, and any other options you want to use. A shorter <strong>Polling interval</strong> makes more API requests. Hover over an interval to preview its estimated API usage on the slider.</p>
+<h2 id="settings-en">2. Settings</h2>
+<div class="guide-settings">
+<h3>GPU polling</h3>
+<dl>
+<div><dt>Polling interval and API Usage</dt><dd>Set how often JackPod checks for available GPUs. The default is 2 seconds. Hover over an interval to preview estimated additional usage on the API Usage bars. JackPod slows down as it approaches Runpod’s API limits.</dd></div>
+</dl>
+<h3>General</h3>
+<dl>
+<div><dt>Keep running when window is closed</dt><dd>When enabled, the red close button hides the window and JackPod keeps running in the menu bar. Quitting the app does not stop a Pod that’s already running.</dd></div>
+<div><dt>Menu Bar Display</dt><dd>Choose whether to show your Runpod balance, your Pod’s runtime, or both in the menu bar.</dd></div>
+<div><dt>Launch at Login</dt><dd>Open JackPod automatically when you sign in to your Mac. It doesn’t start a GPU search on its own.</dd></div>
+</dl>
+<h3>Cost controls</h3>
+<dl>
+<div><dt>Auto Stop</dt><dd>Stop a Pod after the time you set. This only applies to Pods launched by JackPod, and the app must stay running and connected. Mac sleep can delay the stop. Container data can be lost, and storage charges may continue.</dd></div>
+<div><dt>Low balance alert</dt><dd>Get an alert when your Runpod balance drops below the amount you choose.</dd></div>
+<div><dt>Idle GPU alert</dt><dd>Get an alert when every GPU in a running Pod stays at 5% utilization or below for the time you choose. This alert does not stop the Pod.</dd></div>
+</dl>
+<h3>Notifications</h3>
+<dl>
+<div><dt>System notifications</dt><dd>Turn on JackPod notifications and make sure they’re allowed in macOS System Settings.</dd></div>
+<div><dt>Alert sound</dt><dd>Choose a sound, preview it, and adjust its volume.</dd></div>
+<div><dt>Runtime reminder</dt><dd>Get a reminder after your Pod has been running for the time you set. This reminder does not stop the Pod.</dd></div>
+</dl>
+</div>
 <h2>3. GPU</h2>
 <p><strong>Multi-select:</strong> Pick several GPU candidates. Let JackPod choose the first available GPU or prioritize the lowest-priced option that’s available.</p>
 <p><strong>JackPod Mode:</strong> Rank your GPU choices. JackPod checks your first choice first, then adds the next candidate at each interval you set. It keeps checking the higher-ranked choices as well.</p>
@@ -50,8 +75,31 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <p>키 이름은 <strong>JackPod</strong>로 입력하고, <strong>Expires</strong>에서 <strong>Never expire</strong>를 체크하세요. <strong>Developer API</strong>에서 아래 항목만 체크합니다.</p>
 <table class="permission-table" aria-label="Developer API 권한"><thead><tr><th scope="col">Resource</th><th scope="col">Read</th><th scope="col">Write</th></tr></thead><tbody><tr><th scope="row">Pods</th><td>✓</td><td>✓</td></tr><tr><th scope="row">Volumes</th><td>✓</td><td>—</td></tr><tr><th scope="row">Templates</th><td>✓</td><td>—</td></tr><tr><th scope="row">Billing</th><td>✓</td><td>—</td></tr><tr><th scope="row">Catalog</th><td>✓</td><td>—</td></tr><tr><th scope="row">Account</th><td>✓</td><td>—</td></tr></tbody></table>
 <p>만든 키를 복사해 잭포드에 붙여 넣고 <strong>Connect</strong>를 누르세요. API 키는 비밀번호처럼 다루고, 고객지원을 포함해 누구에게도 보내지 마세요.</p>
-<h3>2. 설정 창</h3>
-<p><strong>실행 시간 알림(Runtime Reminder)</strong>, <strong>자동 정지(Auto Stop)</strong> 등 원하는 항목을 설정하세요. <strong>GPU 확인 간격(Polling interval)</strong>이 짧을수록 API 요청이 늘어납니다. 옵션에 포인터를 올리면 슬라이더에 예상 사용량이 표시됩니다.</p>
+<h3 id="settings-ko">2. 설정</h3>
+<div class="guide-settings">
+<h4>GPU 탐색</h4>
+<dl>
+<div><dt>GPU 확인 간격 (Polling interval) · API 사용량</dt><dd>GPU가 나왔는지 확인하는 간격입니다. 기본값은 2초예요. 간격 버튼에 커서를 올리면 API 사용량 막대에 예상 추가 사용량이 표시됩니다. 런팟의 API 한도에 가까워지면 잭포드가 확인 간격을 자동으로 늘립니다.</dd></div>
+</dl>
+<h4>일반</h4>
+<dl>
+<div><dt>창을 닫아도 계속 실행 (Keep running when window is closed)</dt><dd>이 설정을 켜면 빨간 닫기 버튼을 눌러도 창만 닫히고 잭포드는 메뉴 막대에서 계속 실행됩니다. 앱을 완전히 종료해도 이미 실행 중인 팟은 멈추지 않습니다.</dd></div>
+<div><dt>메뉴 막대 표시 (Menu Bar Display)</dt><dd>런팟 잔액과 팟 실행 시간 중 메뉴 막대에 표시할 항목을 고를 수 있어요.</dd></div>
+<div><dt>로그인할 때 실행 (Launch at Login)</dt><dd>맥에 로그인하면 잭포드가 자동으로 열립니다. GPU 탐색을 자동으로 시작하지는 않습니다.</dd></div>
+</dl>
+<h4>비용 관리</h4>
+<dl>
+<div><dt>자동 정지 (Auto Stop)</dt><dd>정해 둔 시간이 지나면 잭포드로 배포한 팟을 정지합니다. 앱이 실행 중이고 런팟에 연결되어 있어야 하며, 맥이 잠자기 상태면 정지가 늦어질 수 있어요. 컨테이너 데이터는 사라질 수 있고 스토리지 요금은 계속 나올 수 있습니다.</dd></div>
+<div><dt>잔액 부족 알림 (Low balance alert)</dt><dd>런팟 잔액이 정해 둔 금액보다 낮아지면 알려줍니다.</dd></div>
+<div><dt>GPU 유휴 알림 (Idle GPU alert)</dt><dd>실행 중인 팟의 모든 GPU 사용률이 설정한 시간 동안 5% 이하로 유지되면 알려줍니다. 팟을 자동으로 정지하지는 않습니다.</dd></div>
+</dl>
+<h4>알림</h4>
+<dl>
+<div><dt>시스템 알림 (System notifications)</dt><dd>잭포드 알림을 켜고, macOS 시스템 설정에서도 잭포드의 알림을 허용해 주세요.</dd></div>
+<div><dt>알림 소리 (Alert sound)</dt><dd>알림음을 선택하고 미리 들어 보거나 볼륨을 조절할 수 있어요.</dd></div>
+<div><dt>실행 시간 알림 (Runtime reminder)</dt><dd>팟 실행 시간이 정해 둔 시간에 도달하면 알려줍니다. 팟을 자동으로 정지하지는 않습니다.</dd></div>
+</dl>
+</div>
 <h3>3. GPU 창</h3>
 <p><strong>Multi-select:</strong> GPU 후보를 여러 개 고르세요. 먼저 사용 가능한 GPU를 선택하거나, 사용 가능한 후보 중 가장 저렴한 GPU를 우선하도록 설정할 수 있습니다.</p>
 <p><strong>JackPod Mode:</strong> GPU 후보에 우선순위를 정하세요. 1순위부터 확인하고, 설정한 시간이 지날 때마다 다음 순위도 탐색에 추가합니다. 앞선 순위는 계속 함께 확인합니다.</p>
