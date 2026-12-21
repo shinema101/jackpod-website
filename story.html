@@ -41,7 +41,7 @@ figure figcaption{margin-top:11px}
 .prose h2:not(#ko-title):not(.closing-title){font-size:clamp(1.42rem,3vw,1.75rem);line-height:1.24;margin-top:1.95em;margin-bottom:17px}
 .prose h2.closing-title,.ko h2.closing-title:not(#ko-title){font-size:clamp(1.42rem,2.9vw,1.6rem);margin-top:2.3em;margin-bottom:17px}
 @media(max-width:480px){.hero{margin-bottom:19px;padding-bottom:19px}.prose figure,.ko figure,.prose figure.article-hero,.ko figure.article-hero{margin-bottom:32px}}
-</style></head>
+.prose figure.gpu-setup-figure,.ko figure.gpu-setup-figure{margin-top:50px}@media(max-width:480px){.prose figure.gpu-setup-figure,.ko figure.gpu-setup-figure{margin-top:46px}}</style></head>
 <body><header class="mast"><div class="mast-inner"><a class="brand" href="index.html">JackPod</a><a href="index.html" class="back">← About JackPod</a></div></header><main class="shell"><article><header class="hero"><div class="kicker">From the developer</div><h1>How I Use Runpod on My Mac Without Constantly Checking for GPUs</h1><div class="by"><strong><a class="company-link" href="https://cinemacolor.io/">Cinematography &amp; Color</a></strong> · <time datetime="2026-12-21T22:14+09:00">Dec 21, 2026 · 22:14 KST</time> · <a class="jump" href="#ko" lang="ko">한국어로 읽기 ↓</a></div></header><div class="prose" lang="en">
 <figure class="article-hero"><img src="jackpod-story-dashboard.png" alt="A live JackPod dashboard showing 100% GPU usage." fetchpriority=high decoding="async"><figcaption>A live JackPod dashboard showing 100% GPU usage.</figcaption></figure>
 <p class="dek"><strong>JackPod is a Mac app that checks Runpod GPU availability and starts deploying a Pod when one of your chosen GPUs is available.</strong></p>
@@ -55,7 +55,7 @@ figure figcaption{margin-top:11px}
 <h2>A star lights up when the Pod is ready</h2>
 
 <p>When a Pod goes live, a star lights up in the middle of the dashboard. I work with light for a living, so I liked the idea of using it to say, “You’re ready to go.” The runtime, GPU usage, and estimated cost sit alongside it.</p>
-<figure><img src="jackpod-story-gpu-setup.jpg" alt="The GPU setup window puts the template, GPU, and storage together." loading=lazy decoding="async"><figcaption>The GPU setup window puts the template, GPU, and storage together.</figcaption></figure>
+<figure class="gpu-setup-figure"><img src="jackpod-story-gpu-setup.jpg" alt="The GPU setup window puts the template, GPU, and storage together." loading=lazy decoding="async"><figcaption>The GPU setup window puts the template, GPU, and storage together.</figcaption></figure>
 <p>I pick the template, GPU, and storage in one window. Once I hit Start, JackPod checks the options I picked and starts deploying a Pod when there’s a match. This is where the two ways of choosing a GPU come in.</p>
 <h2>Two ways to pick a GPU</h2>
 <figure><img src="jackpod-story-multi-select.jpg" alt="Multi-select set to deploy on the first available GPU from my shortlist." loading=lazy decoding="async"><figcaption>Multi-select set to deploy on the first available GPU from my shortlist.</figcaption></figure>
@@ -76,7 +76,7 @@ figure figcaption{margin-top:11px}
 <h2>팟이 켜지면 별이 빛나요</h2>
 
 <p>팟(Pod)이 실행되면 대시보드 가운데 별이 켜져요. 촬영하는 사람이다 보니, 작업을 시작할 수 있다는 신호를 빛으로 보여주면 어떨까 싶었습니다. 옆에는 실행 시간, GPU 사용량, 예상 비용도 같이 볼 수 있게 했는데 어떠신가요?</p>
-<figure><img src="jackpod-story-gpu-setup.jpg" alt="GPU 선택 화면. 템플릿, GPU, 저장 공간을 한곳에서 설정합니다." loading=lazy decoding="async"><figcaption>GPU 선택 화면. 템플릿, GPU, 저장 공간을 한곳에서 설정합니다.</figcaption></figure>
+<figure class="gpu-setup-figure"><img src="jackpod-story-gpu-setup.jpg" alt="GPU 선택 화면. 템플릿, GPU, 저장 공간을 한곳에서 설정합니다." loading=lazy decoding="async"><figcaption>GPU 선택 화면. 템플릿, GPU, 저장 공간을 한곳에서 설정합니다.</figcaption></figure>
 <p>GPU 창에서는 템플릿과 GPU, 저장 공간을 한곳에서 고를 수 있습니다. 후보를 골라 Start를 누르면 잭포드가 주기적으로 자리를 확인하고, 조건에 맞는 GPU가 나오면 배포를 시작해요.</p>
 <p>여기서 잭포드만의 독특한 아이디어가 숨어 있습니다.</p>
 <h2>GPU를 고르는 두 가지 방법</h2>
