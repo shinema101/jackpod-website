@@ -31,7 +31,17 @@ figure img{border-radius:0;clip-path:inset(1px round clamp(16px,2.15vw,24px))}
 .prose>.dek strong,.ko .prose-lead strong,.prose p strong{font-weight:700}
 .prose h2:not(#ko-title):not(.closing-title){font-size:clamp(1.19rem,2.4vw,1.4rem);font-weight:700;margin-top:38px}
 .prose h2.closing-title{font-size:clamp(1.35rem,2.6vw,1.5rem);font-weight:700;margin-top:38px;margin-bottom:14px}
-.company-link{color:inherit;text-decoration:underline;text-decoration-color:#9b8667;text-underline-offset:.24em}.company-link:hover{color:#ffd491}</style></head>
+.company-link{color:inherit;text-decoration:underline;text-decoration-color:#9b8667;text-underline-offset:.24em}.company-link:hover{color:#ffd491}
+/* Article rhythm: credit, hairline, photo, then room for the text. */
+.hero{border-bottom:1px solid #615963;padding-bottom:22px;margin-bottom:24px}
+.ko #ko-title{border-bottom:1px solid #615963;padding-bottom:19px;margin-bottom:24px}
+.prose figure,.ko figure{margin:24px 0 42px}
+.prose figure.article-hero,.ko figure.article-hero{margin:0 0 42px}
+figure figcaption{margin-top:11px}
+.prose h2:not(#ko-title):not(.closing-title){font-size:clamp(1.42rem,3vw,1.75rem);line-height:1.24;margin-top:1.95em;margin-bottom:17px}
+.prose h2.closing-title{font-size:clamp(1.42rem,2.9vw,1.6rem);margin-top:2.3em;margin-bottom:17px}
+@media(max-width:480px){.hero{margin-bottom:19px;padding-bottom:19px}.prose figure,.ko figure,.prose figure.article-hero,.ko figure.article-hero{margin-bottom:32px}}
+</style></head>
 <body><header class="mast"><div class="mast-inner"><a class="brand" href="index.html">JackPod</a><a href="index.html" class="back">← About JackPod</a></div></header><main class="shell"><article><header class="hero"><div class="kicker">From the developer</div><h1>How I Use Runpod on My Mac Without Constantly Checking for GPUs</h1><div class="by"><strong><a class="company-link" href="https://cinemacolor.io/">Cinematography &amp; Color</a></strong> · <time datetime="2026-12-21T22:14+09:00">Dec 21, 2026 · 22:14 KST</time> · <a class="jump" href="#ko" lang="ko">한국어로 읽기 ↓</a></div></header><div class="prose" lang="en">
 <figure class="article-hero"><img src="jackpod-story-dashboard.png" alt="A live JackPod dashboard showing 100% GPU usage." fetchpriority=high decoding="async"><figcaption>A live JackPod dashboard showing 100% GPU usage.</figcaption></figure>
 <p class="dek"><strong>JackPod is a Mac app that checks Runpod GPU availability and starts deploying a Pod when one of your chosen GPUs is available.</strong></p>
